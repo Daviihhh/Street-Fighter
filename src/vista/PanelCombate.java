@@ -1,0 +1,245 @@
+package vista;
+
+import java.awt.Color;
+import java.awt.Font;
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+
+import modelo.Accion;
+import modelo.Luchador;
+
+public class PanelCombate extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+	private JLabel lblTitulo;
+	private JLabel lblNombreJugador;
+	private JLabel lblRetratoJugador;
+	private JProgressBar barVidaJugador;
+	private JProgressBar barEnergiaJugador;
+	private JLabel lblNombreCpu;
+	private JLabel lblRetratoCpu;
+	private JProgressBar barVidaCpu;
+	private JProgressBar barEnergiaCpu;
+	private JLabel lblAccionCpu;
+	private JButton btnAtacar;
+	private JButton btnDefender;
+	private JButton btnDescansar;
+	private JTextArea txtRegistro;
+	private JButton btnAbandonar;
+
+	public PanelCombate() {
+		setBackground(new Color(25, 25, 40));
+		setLayout(null);
+
+		lblTitulo = new JLabel("COMBATE");
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTitulo.setForeground(new Color(255, 200, 0));
+		lblTitulo.setFont(new Font("Arial", Font.BOLD, 22));
+		lblTitulo.setBounds(0, 10, 1000, 35);
+		add(lblTitulo);
+
+		lblNombreJugador = new JLabel("JUGADOR");
+		lblNombreJugador.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNombreJugador.setForeground(Color.WHITE);
+		lblNombreJugador.setFont(new Font("Arial", Font.BOLD, 22));
+		lblNombreJugador.setBounds(40, 50, 300, 30);
+		add(lblNombreJugador);
+
+		lblRetratoJugador = new JLabel("");
+		lblRetratoJugador.setBounds(95, 85, 190, 190);
+		add(lblRetratoJugador);
+
+		barVidaJugador = new JProgressBar();
+		barVidaJugador.setStringPainted(true);
+		barVidaJugador.setFont(new Font("Arial", Font.BOLD, 15));
+		barVidaJugador.setBounds(40, 285, 300, 28);
+		add(barVidaJugador);
+
+		barEnergiaJugador = new JProgressBar();
+		barEnergiaJugador.setStringPainted(true);
+		barEnergiaJugador.setFont(new Font("Arial", Font.BOLD, 15));
+		barEnergiaJugador.setBounds(40, 320, 300, 28);
+		add(barEnergiaJugador);
+
+		lblNombreCpu = new JLabel("CPU");
+		lblNombreCpu.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNombreCpu.setForeground(Color.WHITE);
+		lblNombreCpu.setFont(new Font("Arial", Font.BOLD, 22));
+		lblNombreCpu.setBounds(660, 50, 300, 30);
+		add(lblNombreCpu);
+
+		lblRetratoCpu = new JLabel("");
+		lblRetratoCpu.setBounds(715, 85, 190, 190);
+		add(lblRetratoCpu);
+
+		barVidaCpu = new JProgressBar();
+		barVidaCpu.setStringPainted(true);
+		barVidaCpu.setFont(new Font("Arial", Font.BOLD, 15));
+		barVidaCpu.setBounds(660, 285, 300, 28);
+		add(barVidaCpu);
+
+		barEnergiaCpu = new JProgressBar();
+		barEnergiaCpu.setStringPainted(true);
+		barEnergiaCpu.setFont(new Font("Arial", Font.BOLD, 15));
+		barEnergiaCpu.setBounds(660, 320, 300, 28);
+		add(barEnergiaCpu);
+
+		JLabel lblVs = new JLabel("VS");
+		lblVs.setHorizontalAlignment(SwingConstants.CENTER);
+		lblVs.setForeground(new Color(200, 40, 40));
+		lblVs.setFont(new Font("Arial", Font.BOLD, 60));
+		lblVs.setBounds(400, 120, 200, 80);
+		add(lblVs);
+
+		lblAccionCpu = new JLabel("Elige tu acción");
+		lblAccionCpu.setHorizontalAlignment(SwingConstants.CENTER);
+		lblAccionCpu.setForeground(Color.WHITE);
+		lblAccionCpu.setFont(new Font("Arial", Font.BOLD, 15));
+		lblAccionCpu.setBounds(360, 220, 280, 25);
+		add(lblAccionCpu);
+
+		btnAtacar = new JButton("ATACAR (A)");
+		btnAtacar.setToolTipText("Golpea según tu Potencia. Gasta energía.");
+		btnAtacar.setForeground(Color.WHITE);
+		btnAtacar.setBackground(new Color(200, 40, 40));
+		btnAtacar.setFont(new Font("Arial", Font.BOLD, 18));
+		btnAtacar.setFocusPainted(false);
+		btnAtacar.setBounds(380, 260, 240, 42);
+		add(btnAtacar);
+
+		btnDefender = new JButton("DEFENDER (D)");
+		btnDefender.setToolTipText("Bloquea según tu Velocidad. Gasta la mitad.");
+		btnDefender.setForeground(Color.WHITE);
+		btnDefender.setBackground(new Color(200, 40, 40));
+		btnDefender.setFont(new Font("Arial", Font.BOLD, 18));
+		btnDefender.setFocusPainted(false);
+		btnDefender.setBounds(380, 310, 240, 42);
+		add(btnDefender);
+
+		btnDescansar = new JButton("DESCANSAR (S)");
+		btnDescansar.setToolTipText("Recupera energía, pero quedas indefenso.");
+		btnDescansar.setForeground(Color.WHITE);
+		btnDescansar.setBackground(new Color(200, 40, 40));
+		btnDescansar.setFont(new Font("Arial", Font.BOLD, 18));
+		btnDescansar.setFocusPainted(false);
+		btnDescansar.setBounds(380, 360, 240, 42);
+		add(btnDescansar);
+
+		JScrollPane scrollRegistro = new JScrollPane();
+		scrollRegistro.setBounds(40, 420, 920, 130);
+		add(scrollRegistro);
+
+		txtRegistro = new JTextArea();
+		txtRegistro.setEditable(false);
+		txtRegistro.setFont(new Font("Monospaced", Font.PLAIN, 14));
+		scrollRegistro.setViewportView(txtRegistro);
+
+		btnAbandonar = new JButton("<< ABANDONAR (Esc)");
+		btnAbandonar.setToolTipText("Salir del combate");
+		btnAbandonar.setForeground(Color.WHITE);
+		btnAbandonar.setBackground(new Color(200, 40, 40));
+		btnAbandonar.setFont(new Font("Arial", Font.BOLD, 18));
+		btnAbandonar.setFocusPainted(false);
+		btnAbandonar.setBounds(40, 560, 240, 45);
+		add(btnAbandonar);
+	}
+
+	public void prepararCombate(Luchador jugador, Luchador cpu, String titulo, boolean esJefe) {
+		lblTitulo.setText(titulo);
+		if (esJefe) {
+			lblTitulo.setForeground(new Color(255, 60, 60));
+		} else {
+			lblTitulo.setForeground(new Color(255, 200, 0));
+		}
+		lblNombreJugador.setText(jugador.getNombre() + " (TÚ)");
+		lblNombreJugador.setForeground(Color.WHITE);
+		lblNombreCpu.setText(cpu.getNombre() + " (CPU)");
+		lblNombreCpu.setForeground(Color.WHITE);
+		lblRetratoJugador.setIcon(Imagenes.retrato(jugador, 190, 190));
+		lblRetratoCpu.setIcon(Imagenes.retrato(cpu, 190, 190));
+		lblAccionCpu.setText("Elige tu acción");
+		txtRegistro.setText("¡Comienza el combate! " + jugador.getNombre() + " contra " + cpu.getNombre() + "\n");
+		setBotonesActivos(true);
+		actualizar(jugador, cpu);
+	}
+
+	public void actualizar(Luchador jugador, Luchador cpu) {
+		ponerVida(barVidaJugador, jugador.getVida());
+		ponerEnergia(barEnergiaJugador, jugador.getCansancio());
+		ponerVida(barVidaCpu, cpu.getVida());
+		ponerEnergia(barEnergiaCpu, cpu.getCansancio());
+	}
+
+	private void ponerVida(JProgressBar barra, int vida) {
+		if (vida < 0) {
+			vida = 0;
+		}
+		barra.setValue(vida);
+		barra.setString("VIDA " + vida + " / 100");
+		if (vida > 50) {
+			barra.setForeground(new Color(40, 190, 70));
+		} else if (vida > 25) {
+			barra.setForeground(new Color(240, 170, 0));
+		} else {
+			barra.setForeground(new Color(220, 40, 40));
+		}
+	}
+
+	private void ponerEnergia(JProgressBar barra, int energia) {
+		barra.setValue(energia);
+		barra.setString("ENERGÍA " + energia + " / 100");
+		if (energia > 30) {
+			barra.setForeground(new Color(50, 150, 255));
+		} else {
+			barra.setForeground(new Color(150, 90, 200));
+		}
+	}
+
+	public void mostrarAccionCpu(Luchador cpu, Accion accion) {
+		lblAccionCpu.setText(cpu.getNombre() + " " + accion.getTexto());
+	}
+
+	public void anadirRegistro(String texto) {
+		txtRegistro.append(texto);
+		txtRegistro.setCaretPosition(txtRegistro.getText().length());
+	}
+
+	public void mostrarKO(Luchador jugador, Luchador cpu) {
+		if (jugador.estaMuerto()) {
+			lblRetratoJugador.setIcon(Imagenes.retratoKO(jugador, 190, 190));
+			lblNombreJugador.setForeground(Color.GRAY);
+		}
+		if (cpu.estaMuerto()) {
+			lblRetratoCpu.setIcon(Imagenes.retratoKO(cpu, 190, 190));
+			lblNombreCpu.setForeground(Color.GRAY);
+		}
+	}
+
+	public void setBotonesActivos(boolean activos) {
+		btnAtacar.setEnabled(activos);
+		btnDefender.setEnabled(activos);
+		btnDescansar.setEnabled(activos);
+	}
+
+	public JButton getBtnAtacar() {
+		return btnAtacar;
+	}
+
+	public JButton getBtnDefender() {
+		return btnDefender;
+	}
+
+	public JButton getBtnDescansar() {
+		return btnDescansar;
+	}
+
+	public JButton getBtnAbandonar() {
+		return btnAbandonar;
+	}
+}
