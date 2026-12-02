@@ -8,9 +8,11 @@ import javax.swing.JPanel;
 public class VentanaPrincipal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	public static final String SELECCION = "seleccion";
 	public static final String COMBATE = "combate";
 
 	private JPanel contentPane;
+	private PanelSeleccion panelSeleccion;
 	private PanelCombate panelCombate;
 
 	public VentanaPrincipal() {
@@ -23,6 +25,9 @@ public class VentanaPrincipal extends JFrame {
 		contentPane.setLayout(new CardLayout(0, 0));
 		setContentPane(contentPane);
 
+		panelSeleccion = new PanelSeleccion();
+		contentPane.add(panelSeleccion, "seleccion");
+
 		panelCombate = new PanelCombate();
 		contentPane.add(panelCombate, "combate");
 	}
@@ -30,6 +35,10 @@ public class VentanaPrincipal extends JFrame {
 	public void mostrar(String pantalla) {
 		CardLayout cartas = (CardLayout) contentPane.getLayout();
 		cartas.show(contentPane, pantalla);
+	}
+
+	public PanelSeleccion getPanelSeleccion() {
+		return panelSeleccion;
 	}
 
 	public PanelCombate getPanelCombate() {

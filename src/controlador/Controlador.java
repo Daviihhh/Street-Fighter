@@ -3,6 +3,7 @@ package controlador;
 import java.awt.event.KeyEvent;
 import java.util.List;
 
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 
 import modelo.Accion;
@@ -10,6 +11,7 @@ import modelo.Combate;
 import modelo.ListaPersonajes;
 import modelo.Luchador;
 import vista.PanelCombate;
+import vista.PanelSeleccion;
 import vista.VentanaPrincipal;
 
 public class Controlador {
@@ -17,15 +19,87 @@ public class Controlador {
 	private List<Luchador> personajes;
 	private Combate combate;
 
+	private boolean eligiendoRival;
+	private Luchador seleccionado;
+	private Luchador luchadorJugador;
+
 	public Controlador() {
 		personajes = ListaPersonajes.crearTodos();
 		ventana = new VentanaPrincipal();
 		ventana.setLocationRelativeTo(null);
 
+		configurarSeleccion();
 		configurarCombate();
 
-		empezarCombate(personajes.get(0), personajes.get(1));
+		eligiendoRival = false;
+		abrirSeleccion();
 		ventana.setVisible(true);
+	}
+
+	private void configurarSeleccion() {
+		PanelSeleccion panel = ventana.getPanelSeleccion();
+		panel.ponerRetratos(personajes);
+
+		JButton[] botones = panel.getBotonesPersonaje();
+		for (int i = 0; i < botones.length; i++) {
+			final int indice = i;
+			botones[i].addActionListener(e -> {
+				seleccionado = personajes.get(indice);
+				panel.marcarSeleccionado(indice);
+				panel.getPanelFicha().mostrar(seleccionado);
+			});
+		}
+
+		panel.getBtnConfirmar().addActionListener(e -> confirmarSeleccion());
+		panel.getBtnVolver().addActionListener(e -> volverDesdeSeleccion());
+
+		Teclado.asignar(panel, KeyEvent.VK_ENTER, panel.getBtnConfirmar());
+		Teclado.asignar(panel, KeyEvent.VK_ESCAPE, panel.getBtnVolver());
+	}
+
+	private void abrirSeleccion() {
+		PanelSeleccion panel = ventana.getPanelSeleccion();
+
+		if (!eligiendoRival) {
+			panel.setTitulo("ELIGE TU LUCHADOR (1/2)");
+			panel.setAviso("Pulsa un personaje para ver su ficha.");
+		} else {
+			panel.setTitulo("ELIGE AL RIVAL DE LA CPU (2/2)");
+			panel.setAviso("Tu luchador: " + luchadorJugador.getNombre());
+		}
+
+		for (int i = 0; i < personajes.size(); i++) {
+			panel.setDisponible(i, true);
+		}
+
+		seleccionado = personajes.get(0);
+		panel.marcarSeleccionado(0);
+		panel.getPanelFicha().mostrar(seleccionado);
+
+		ventana.mostrar(VentanaPrincipal.SELECCION);
+	}
+
+	private void confirmarSeleccion() {
+		if (!eligiendoRival) {
+			luchadorJugador = seleccionado;
+			eligiendoRival = true;
+			abrirSeleccion();
+		} else {
+			empezarCombate(luchadorJugador, seleccionado);
+		}
+	}
+
+	private void volverDesdeSeleccion() {
+		if (eligiendoRival) {
+			eligiendoRival = false;
+			abrirSeleccion();
+		} else {
+			int respuesta = JOptionPane.showConfirmDialog(ventana, "¿Seguro que quieres salir del juego?", "Salir",
+					JOptionPane.YES_NO_OPTION);
+			if (respuesta == JOptionPane.YES_OPTION) {
+				System.exit(0);
+			}
+		}
 	}
 
 	private void configurarCombate() {
@@ -33,7 +107,7 @@ public class Controlador {
 		panel.getBtnAtacar().addActionListener(e -> jugarTurno(Accion.ATACAR));
 		panel.getBtnDefender().addActionListener(e -> jugarTurno(Accion.DEFENDER));
 		panel.getBtnDescansar().addActionListener(e -> jugarTurno(Accion.DESCANSAR));
-		panel.getBtnAbandonar().addActionListener(e -> salir());
+		panel.getBtnAbandonar().addActionListener(e -> abandonarCombate());
 
 		Teclado.asignar(panel, KeyEvent.VK_A, panel.getBtnAtacar());
 		Teclado.asignar(panel, KeyEvent.VK_D, panel.getBtnDefender());
@@ -65,27 +139,24 @@ public class Controlador {
 		panel.setBotonesActivos(false);
 		panel.mostrarKO(combate.getJugador(), combate.getCpu());
 
-		String mensaje;
 		if (combate.ganaJugador()) {
-			mensaje = "¡VICTORIA! Has ganado a " + combate.getCpu().getNombre();
+			JOptionPane.showMessageDialog(ventana, "¡VICTORIA! Has ganado a " + combate.getCpu().getNombre(),
+					"Victoria", JOptionPane.INFORMATION_MESSAGE);
 		} else {
-			mensaje = "DERROTA. " + combate.getCpu().getNombre() + " te ha vencido.";
+			JOptionPane.showMessageDialog(ventana, "DERROTA. " + combate.getCpu().getNombre() + " te ha vencido.",
+					"Derrota", JOptionPane.ERROR_MESSAGE);
 		}
 
-		int respuesta = JOptionPane.showConfirmDialog(ventana, mensaje + "\n\n¿Quieres jugar otra vez?",
-				"Fin del combate", JOptionPane.YES_NO_OPTION);
-		if (respuesta == JOptionPane.YES_OPTION) {
-			empezarCombate(personajes.get(0), personajes.get(1));
-		} else {
-			System.exit(0);
-		}
+		eligiendoRival = false;
+		abrirSeleccion();
 	}
 
-	private void salir() {
-		int respuesta = JOptionPane.showConfirmDialog(ventana, "¿Seguro que quieres salir del juego?", "Salir",
-				JOptionPane.YES_NO_OPTION);
+	private void abandonarCombate() {
+		int respuesta = JOptionPane.showConfirmDialog(ventana, "¿Seguro que quieres abandonar el combate?",
+				"Abandonar", JOptionPane.YES_NO_OPTION);
 		if (respuesta == JOptionPane.YES_OPTION) {
-			System.exit(0);
+			eligiendoRival = false;
+			abrirSeleccion();
 		}
 	}
 }
