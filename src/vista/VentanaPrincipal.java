@@ -13,13 +13,18 @@ public class VentanaPrincipal extends JFrame {
 	public static final String PERSONAJES = "personajes";
 	public static final String INFORMACION = "informacion";
 	public static final String COMBATE = "combate";
+	public static final String RIVALES = "rivales";
+	public static final String FINAL = "final";
 
 	private JPanel contentPane;
+	
 	private PanelMenu panelMenu;
 	private PanelSeleccion panelSeleccion;
 	private PanelPersonajes panelPersonajes;
 	private PanelInformacion panelInformacion;
 	private PanelCombate panelCombate;
+	private PanelRivales panelRivales;
+	private PanelFinalModoHistoria panelFinal;
 
 	public VentanaPrincipal() {
 		
@@ -46,6 +51,12 @@ public class VentanaPrincipal extends JFrame {
 
 		panelCombate = new PanelCombate();
 		contentPane.add(panelCombate, COMBATE);
+
+		panelRivales = new PanelRivales();
+		contentPane.add(panelRivales, RIVALES);
+
+		panelFinal = new PanelFinalModoHistoria();
+		contentPane.add(panelFinal, FINAL);
 	}
 
 	public void mostrar(String pantalla) {
@@ -72,4 +83,13 @@ public class VentanaPrincipal extends JFrame {
 	public PanelCombate getPanelCombate() {
 		return panelCombate;
 	}
+
+	public PanelRivales getPanelRivales() {
+		return panelRivales;
+	}
+
+	public PanelFinalModoHistoria getPanelFinal() {
+		return panelFinal;
+	}
 }
+

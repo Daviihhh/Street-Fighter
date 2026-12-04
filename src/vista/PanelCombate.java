@@ -198,8 +198,10 @@ public class PanelCombate extends JPanel {
 		lblTitulo.setText(titulo);
 		if (esJefe) {
 			lblTitulo.setForeground(new Color(255, 60, 60));
+			setBackground(new Color(70, 15, 20)); // fondo rojo oscuro para el jefe final
 		} else {
 			lblTitulo.setForeground(new Color(255, 200, 0));
+			setBackground(new Color(25, 25, 40));
 		}
 		lblNombreJugador.setText(jugador.getNombre() + " (TÚ)");
 		lblNombreJugador.setForeground(Color.WHITE);

@@ -12,7 +12,7 @@ public class PanelMenu extends JPanel {//panel sencillo principal.
 
 	private static final long serialVersionUID = 1L;
 	
-	public JButton btnModoHistoria, btnModoCombate, btnInfoMenuPersonajes, btnMenuInformacion;
+	private JButton btnModoHistoria, btnModoCombate, btnInfoMenuPersonajes, btnMenuInformacion;
 
 	public PanelMenu() {
 		
