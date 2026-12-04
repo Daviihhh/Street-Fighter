@@ -8,14 +8,21 @@ import javax.swing.JPanel;
 public class VentanaPrincipal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	public static final String MENU = "menu";
 	public static final String SELECCION = "seleccion";
+	public static final String PERSONAJES = "personajes";
+	public static final String INFORMACION = "informacion";
 	public static final String COMBATE = "combate";
 
 	private JPanel contentPane;
+	private PanelMenu panelMenu;
 	private PanelSeleccion panelSeleccion;
+	private PanelPersonajes panelPersonajes;
+	private PanelInformacion panelInformacion;
 	private PanelCombate panelCombate;
 
 	public VentanaPrincipal() {
+		
 		setTitle("Street Fighter - Simulador");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
@@ -25,11 +32,20 @@ public class VentanaPrincipal extends JFrame {
 		contentPane.setLayout(new CardLayout(0, 0));
 		setContentPane(contentPane);
 
+		panelMenu = new PanelMenu();
+		contentPane.add(panelMenu, MENU);
+
 		panelSeleccion = new PanelSeleccion();
-		contentPane.add(panelSeleccion, "seleccion");
+		contentPane.add(panelSeleccion, SELECCION);
+
+		panelPersonajes = new PanelPersonajes();
+		contentPane.add(panelPersonajes, PERSONAJES);
+
+		panelInformacion = new PanelInformacion();
+		contentPane.add(panelInformacion, INFORMACION);
 
 		panelCombate = new PanelCombate();
-		contentPane.add(panelCombate, "combate");
+		contentPane.add(panelCombate, COMBATE);
 	}
 
 	public void mostrar(String pantalla) {
@@ -37,8 +53,20 @@ public class VentanaPrincipal extends JFrame {
 		cartas.show(contentPane, pantalla);
 	}
 
+	public PanelMenu getPanelMenu() {
+		return panelMenu;
+	}
+
 	public PanelSeleccion getPanelSeleccion() {
 		return panelSeleccion;
+	}
+
+	public PanelPersonajes getPanelPersonajes() {
+		return panelPersonajes;
+	}
+
+	public PanelInformacion getPanelInformacion() {
+		return panelInformacion;
 	}
 
 	public PanelCombate getPanelCombate() {
