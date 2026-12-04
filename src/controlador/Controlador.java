@@ -159,11 +159,14 @@ public class Controlador {
 		panel.getBtnDefender().addActionListener(e -> jugarTurno(Accion.DEFENDER));
 		panel.getBtnDescansar().addActionListener(e -> jugarTurno(Accion.DESCANSAR));
 		panel.getBtnAbandonar().addActionListener(e -> abandonarCombate());
+		panel.getBtnNuevoCombate().addActionListener(e -> empezarSeleccion());
+		panel.getBtnMenu().addActionListener(e -> volverAlMenu());
 
 		Teclado.asignar(panel, KeyEvent.VK_A, panel.getBtnAtacar());
 		Teclado.asignar(panel, KeyEvent.VK_D, panel.getBtnDefender());
 		Teclado.asignar(panel, KeyEvent.VK_S, panel.getBtnDescansar());
 		Teclado.asignar(panel, KeyEvent.VK_ESCAPE, panel.getBtnAbandonar());
+		Teclado.asignar(panel, KeyEvent.VK_ENTER, panel.getBtnNuevoCombate());
 	}
 
 	private void empezarCombate(Luchador jugador, Luchador cpu) {
@@ -189,21 +192,7 @@ public class Controlador {
 		PanelCombate panel = ventana.getPanelCombate();
 		panel.setBotonesActivos(false);
 		panel.mostrarKO(combate.getJugador(), combate.getCpu());
-
-		String mensaje;
-		if (combate.ganaJugador()) {
-			mensaje = "¡VICTORIA! Has ganado a " + combate.getCpu().getNombre();
-		} else {
-			mensaje = "DERROTA. " + combate.getCpu().getNombre() + " te ha vencido.";
-		}
-
-		int respuesta = JOptionPane.showConfirmDialog(ventana, mensaje + "\n\n¿Quieres jugar otra vez?",
-				"Fin del combate", JOptionPane.YES_NO_OPTION);
-		if (respuesta == JOptionPane.YES_OPTION) {
-			empezarSeleccion();
-		} else {
-			volverAlMenu();
-		}
+		panel.mostrarResultado(combate.ganaJugador(), combate.getResumen());
 	}
 
 	private void abandonarCombate() {
@@ -214,3 +203,4 @@ public class Controlador {
 		}
 	}
 }
+

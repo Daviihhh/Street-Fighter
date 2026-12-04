@@ -2,6 +2,7 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Insets;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -32,6 +33,10 @@ public class PanelCombate extends JPanel {
 	private JButton btnDescansar;
 	private JTextArea txtRegistro;
 	private JButton btnAbandonar;
+	private JLabel lblResultado;
+	private JTextArea txtResumen;
+	private JButton btnNuevoCombate;
+	private JButton btnMenu;
 
 	public PanelCombate() {
 		setBackground(new Color(25, 25, 40));
@@ -131,6 +136,45 @@ public class PanelCombate extends JPanel {
 		btnDescansar.setBounds(380, 360, 240, 42);
 		add(btnDescansar);
 
+		lblResultado = new JLabel("¡VICTORIA!");
+		lblResultado.setHorizontalAlignment(SwingConstants.CENTER);
+		lblResultado.setForeground(new Color(40, 190, 70));
+		lblResultado.setFont(new Font("Arial", Font.BOLD, 30));
+		lblResultado.setVisible(false);
+		lblResultado.setBounds(345, 212, 310, 40);
+		add(lblResultado);
+
+		txtResumen = new JTextArea();
+		txtResumen.setText("Turnos jugados: 0\nDaño realizado: 0\nDaño recibido: 0\nDaño bloqueado: 0\nAtaques: 0   Defensas: 0   Descansos: 0\nAcciones fallidas por cansancio: 0");
+		txtResumen.setEditable(false);
+		txtResumen.setMargin(new Insets(3, 10, 3, 10));
+		txtResumen.setForeground(Color.WHITE);
+		txtResumen.setBackground(new Color(40, 40, 60));
+		txtResumen.setFont(new Font("Arial", Font.PLAIN, 13));
+		txtResumen.setVisible(false);
+		txtResumen.setBounds(345, 257, 310, 108);
+		add(txtResumen);
+
+		btnNuevoCombate = new JButton("OTRA VEZ");
+		btnNuevoCombate.setToolTipText("Elegir luchadores para otro combate (Intro)");
+		btnNuevoCombate.setForeground(Color.WHITE);
+		btnNuevoCombate.setBackground(new Color(200, 40, 40));
+		btnNuevoCombate.setFont(new Font("Arial", Font.BOLD, 14));
+		btnNuevoCombate.setFocusPainted(false);
+		btnNuevoCombate.setVisible(false);
+		btnNuevoCombate.setBounds(345, 372, 152, 40);
+		add(btnNuevoCombate);
+
+		btnMenu = new JButton("MENÚ");
+		btnMenu.setToolTipText("Volver al menú principal");
+		btnMenu.setForeground(Color.WHITE);
+		btnMenu.setBackground(new Color(200, 40, 40));
+		btnMenu.setFont(new Font("Arial", Font.BOLD, 14));
+		btnMenu.setFocusPainted(false);
+		btnMenu.setVisible(false);
+		btnMenu.setBounds(503, 372, 152, 40);
+		add(btnMenu);
+
 		JScrollPane scrollRegistro = new JScrollPane();
 		scrollRegistro.setBounds(40, 420, 920, 130);
 		add(scrollRegistro);
@@ -166,6 +210,7 @@ public class PanelCombate extends JPanel {
 		lblAccionCpu.setText("Elige tu acción");
 		txtRegistro.setText("¡Comienza el combate! " + jugador.getNombre() + " contra " + cpu.getNombre() + "\n");
 		setBotonesActivos(true);
+		mostrarZonaResultado(false);
 		actualizar(jugador, cpu);
 	}
 
@@ -221,6 +266,31 @@ public class PanelCombate extends JPanel {
 		}
 	}
 
+	public void mostrarResultado(boolean victoria, String resumen) {
+		if (victoria) {
+			lblResultado.setText("¡VICTORIA!");
+			lblResultado.setForeground(new Color(40, 190, 70));
+		} else {
+			lblResultado.setText("DERROTA");
+			lblResultado.setForeground(new Color(220, 40, 40));
+		}
+		txtResumen.setText(resumen);
+		mostrarZonaResultado(true);
+	}
+
+	private void mostrarZonaResultado(boolean visible) {
+		lblAccionCpu.setVisible(!visible);
+		btnAtacar.setVisible(!visible);
+		btnDefender.setVisible(!visible);
+		btnDescansar.setVisible(!visible);
+		btnAbandonar.setEnabled(!visible);
+
+		lblResultado.setVisible(visible);
+		txtResumen.setVisible(visible);
+		btnNuevoCombate.setVisible(visible);
+		btnMenu.setVisible(visible);
+	}
+
 	public void setBotonesActivos(boolean activos) {
 		btnAtacar.setEnabled(activos);
 		btnDefender.setEnabled(activos);
@@ -242,4 +312,13 @@ public class PanelCombate extends JPanel {
 	public JButton getBtnAbandonar() {
 		return btnAbandonar;
 	}
+
+	public JButton getBtnNuevoCombate() {
+		return btnNuevoCombate;
+	}
+
+	public JButton getBtnMenu() {
+		return btnMenu;
+	}
 }
+
