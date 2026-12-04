@@ -8,6 +8,13 @@ public class Combate {
 	private Random random = new Random();
 
 	private int turnos = 0;
+	private int danioHecho = 0;
+	private int danioRecibido = 0;
+	private int danioBloqueado = 0;
+	private int vecesAtacar = 0;
+	private int vecesDefender = 0;
+	private int vecesDescansar = 0;
+	private int fallos = 0;
 
 	private int ultimoDanioJugador = 0;
 	private int ultimoDanioCpu = 0;
@@ -31,6 +38,9 @@ public class Combate {
 			int ataque = valorAleatorio(luchador.getPotencia());
 			if (ataque > luchador.getCansancio()) {
 				mensaje.append(nombre + " intenta atacar pero está agotado. ¡Falla!\n");
+				if (esJugador) {
+					fallos++;
+				}
 				return 0;
 			}
 			luchador.gastarCansancio(ataque);
@@ -43,6 +53,9 @@ public class Combate {
 			int coste = (defensa + 1) / 2;
 			if (coste > luchador.getCansancio()) {
 				mensaje.append(nombre + " intenta defenderse pero está agotado. ¡Falla!\n");
+				if (esJugador) {
+					fallos++;
+				}
 				return 0;
 			}
 			luchador.gastarCansancio(coste);
@@ -72,6 +85,7 @@ public class Combate {
 		turnos++;
 		Accion accionCpu = elegirAccionCpu();
 		ultimaAccionCpu = accionCpu;
+		contarAccion(accionJugador);
 
 		StringBuilder mensaje = new StringBuilder("--- Turno " + turnos + " ---\n");
 
@@ -81,8 +95,11 @@ public class Combate {
 		int danioACpu = calcularDanio(accionJugador, valorJugador, accionCpu, valorCpu);
 		int danioAJugador = calcularDanio(accionCpu, valorCpu, accionJugador, valorJugador);
 
-		if (accionCpu == Accion.ATACAR && valorCpu > 0 && accionJugador == Accion.DEFENDER && danioAJugador == 0) {
-			mensaje.append("¡" + jugador.getNombre() + " para el golpe por completo!\n");
+		if (accionCpu == Accion.ATACAR && valorCpu > 0 && accionJugador == Accion.DEFENDER) {
+			danioBloqueado += Math.min(valorCpu, valorJugador);
+			if (danioAJugador == 0) {
+				mensaje.append("¡" + jugador.getNombre() + " para el golpe por completo!\n");
+			}
 		}
 		if (accionJugador == Accion.ATACAR && valorJugador > 0 && accionCpu == Accion.DEFENDER && danioACpu == 0) {
 			mensaje.append("¡" + cpu.getNombre() + " para tu golpe!\n");
@@ -90,6 +107,8 @@ public class Combate {
 
 		cpu.recibirDanio(danioACpu);
 		jugador.recibirDanio(danioAJugador);
+		danioHecho += danioACpu;
+		danioRecibido += danioAJugador;
 		ultimoDanioJugador = danioACpu;
 		ultimoDanioCpu = danioAJugador;
 
@@ -105,6 +124,25 @@ public class Combate {
 	private Accion elegirAccionCpu() {
 		Accion[] acciones = Accion.values();
 		return acciones[random.nextInt(acciones.length)];
+	}
+
+	private void contarAccion(Accion accion) {
+		if (accion == Accion.ATACAR) {
+			vecesAtacar++;
+		} else if (accion == Accion.DEFENDER) {
+			vecesDefender++;
+		} else {
+			vecesDescansar++;
+		}
+	}
+
+	public String getResumen() {
+		return "Turnos jugados: " + turnos + "\n"
+				+ "Daño realizado: " + danioHecho + "\n"
+				+ "Daño recibido: " + danioRecibido + "\n"
+				+ "Daño bloqueado: " + danioBloqueado + "\n"
+				+ "Ataques: " + vecesAtacar + "   Defensas: " + vecesDefender + "   Descansos: " + vecesDescansar + "\n"
+				+ "Acciones fallidas por cansancio: " + fallos;
 	}
 
 	public boolean haTerminado() {
@@ -130,3 +168,4 @@ public class Combate {
 		return ultimaAccionCpu;
 	}
 }
+
