@@ -122,8 +122,20 @@ public class Combate {
 	}
 
 	private Accion elegirAccionCpu() {
-		Accion[] acciones = Accion.values();
-		return acciones[random.nextInt(acciones.length)];
+		int probabilidad = random.nextInt(100);
+
+		if (cpu.getCansancio() < cpu.getPotencia()) {
+			if (probabilidad < 80) {
+				return Accion.DESCANSAR;
+			}
+		}
+		if (jugador.getPotencia() >= 34 && probabilidad < 35) {
+			return Accion.DEFENDER;
+		}
+		if (probabilidad < 20) {
+			return Accion.DEFENDER;
+		}
+		return Accion.ATACAR;
 	}
 
 	private void contarAccion(Accion accion) {
