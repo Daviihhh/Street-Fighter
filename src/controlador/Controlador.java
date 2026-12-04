@@ -197,7 +197,9 @@ public class Controlador {
 			mensaje = "DERROTA. " + combate.getCpu().getNombre() + " te ha vencido.";
 		}
 
-		int respuesta = JOptionPane.showConfirmDialog(ventana, mensaje + "\n\n¿Quieres jugar otra vez?",
+		String resumen = "\n\nRESUMEN DEL COMBATE\n" + combate.getResumen();
+
+		int respuesta = JOptionPane.showConfirmDialog(ventana, mensaje + resumen + "\n\n¿Quieres jugar otra vez?",
 				"Fin del combate", JOptionPane.YES_NO_OPTION);
 		if (respuesta == JOptionPane.YES_OPTION) {
 			empezarSeleccion();
@@ -214,3 +216,4 @@ public class Controlador {
 		}
 	}
 }
+
