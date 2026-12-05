@@ -11,10 +11,18 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 
 import modelo.Luchador;
 
 public class Imagenes {
+
+	public static void ponerImagen(JLabel label, String ruta) {
+		ImageIcon imagen = new ImageIcon(Imagenes.class.getResource(ruta));
+		Image escalada = imagen.getImage().getScaledInstance(label.getWidth(), label.getHeight(), Image.SCALE_DEFAULT);
+		label.setIcon(new ImageIcon(escalada));
+	}
+
 	public static ImageIcon retrato(Luchador luchador, int ancho, int alto) {
 		URL ruta = Imagenes.class.getResource("/img/" + luchador.getNombreImagen() + ".png");
 		if (ruta != null) {
