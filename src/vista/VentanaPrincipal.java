@@ -1,8 +1,13 @@
 package vista;
 
 import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Insets;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 
 public class VentanaPrincipal extends JFrame {
@@ -25,6 +30,7 @@ public class VentanaPrincipal extends JFrame {
 	private PanelCombate panelCombate;
 	private PanelRivales panelRivales;
 	private PanelFinalModoHistoria panelFinal;
+	private JButton btnSonido;
 
 	public VentanaPrincipal() {
 		
@@ -57,6 +63,16 @@ public class VentanaPrincipal extends JFrame {
 
 		panelFinal = new PanelFinalModoHistoria();
 		contentPane.add(panelFinal, FINAL);
+
+		btnSonido = new JButton("🔊");
+		btnSonido.setForeground(Color.WHITE);
+		btnSonido.setBackground(new Color(200, 40, 40));
+		btnSonido.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 22));
+		btnSonido.setMargin(new Insets(0, 0, 0, 0));
+		btnSonido.setFocusPainted(false);
+		btnSonido.setFocusable(false);
+		btnSonido.setBounds(940, 10, 50, 40);
+		getLayeredPane().add(btnSonido, JLayeredPane.PALETTE_LAYER);
 	}
 
 	public void mostrar(String pantalla) {
@@ -96,6 +112,10 @@ public class VentanaPrincipal extends JFrame {
 
 	public PanelFinalModoHistoria getPanelFinal() {
 		return panelFinal;
+	}
+
+	public JButton getBtnSonido() {
+		return btnSonido;
 	}
 }
 

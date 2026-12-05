@@ -18,6 +18,7 @@ import vista.PanelInformacion;
 import vista.PanelMenu;
 import vista.PanelPersonajes;
 import vista.PanelSeleccion;
+import vista.Sonido;
 import vista.VentanaPrincipal;
 
 public class Controlador {
@@ -71,11 +72,21 @@ public class Controlador {
 		panel.getBtnCombate().addActionListener(e -> empezarSeleccion());
 		panel.getBtnPersonajes().addActionListener(e -> ventana.mostrar(VentanaPrincipal.PERSONAJES));
 		panel.getBtnInformacion().addActionListener(e -> ventana.mostrar(VentanaPrincipal.INFORMACION));
+		ventana.getBtnSonido().addActionListener(e -> cambiarSonido());
 	}
 
 	private void volverAlMenu() {
 		eligiendoRival = false;
 		ventana.mostrar(VentanaPrincipal.MENU);
+	}
+
+	private void cambiarSonido() {
+		Sonido.cambiarSilencio();
+		if (Sonido.isSilenciado()) {
+			ventana.getBtnSonido().setText("🔇");
+		} else {
+			ventana.getBtnSonido().setText("🔊");
+		}
 	}
 
 // ----------------------------------- SELECCIÓN DE LUCHADORES -----------------------------------
