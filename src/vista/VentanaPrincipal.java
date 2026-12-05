@@ -62,6 +62,12 @@ public class VentanaPrincipal extends JFrame {
 	public void mostrar(String pantalla) {
 		CardLayout cartas = (CardLayout) contentPane.getLayout();
 		cartas.show(contentPane, pantalla);
+		if (pantalla.equals(MENU)) {
+			Sonido.reproducir("/sonido/pantallaTitulo.wav");
+		}
+		if (pantalla.equals(SELECCION)) {
+			Sonido.reproducir("/sonido/seleccionPj.wav");
+		}
 	}
 
 	public PanelMenu getPanelMenu() {
