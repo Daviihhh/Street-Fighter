@@ -1,22 +1,40 @@
 package vista;
 
 import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Insets;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 
 public class VentanaPrincipal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	public static final String MENU = "menu";
 	public static final String SELECCION = "seleccion";
+	public static final String PERSONAJES = "personajes";
+	public static final String INFORMACION = "informacion";
 	public static final String COMBATE = "combate";
+	public static final String RIVALES = "rivales";
+	public static final String FINAL = "final";
 
 	private JPanel contentPane;
+	
+	private PanelMenu panelMenu;
 	private PanelSeleccion panelSeleccion;
+	private PanelPersonajes panelPersonajes;
+	private PanelInformacion panelInformacion;
 	private PanelCombate panelCombate;
+	private PanelRivales panelRivales;
+	private PanelFinalModoHistoria panelFinal;
+	private JButton btnSonido;
 
 	public VentanaPrincipal() {
-		setTitle("Street Fighter - Simulador");
+		
+		setTitle("Street Fighter - Simulador v1.0.0");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
 		setBounds(100, 100, 1016, 659);
@@ -25,23 +43,79 @@ public class VentanaPrincipal extends JFrame {
 		contentPane.setLayout(new CardLayout(0, 0));
 		setContentPane(contentPane);
 
+		panelMenu = new PanelMenu();
+		contentPane.add(panelMenu, MENU);
+
 		panelSeleccion = new PanelSeleccion();
-		contentPane.add(panelSeleccion, "seleccion");
+		contentPane.add(panelSeleccion, SELECCION);
+
+		panelPersonajes = new PanelPersonajes();
+		contentPane.add(panelPersonajes, PERSONAJES);
+
+		panelInformacion = new PanelInformacion();
+		contentPane.add(panelInformacion, INFORMACION);
 
 		panelCombate = new PanelCombate();
-		contentPane.add(panelCombate, "combate");
+		contentPane.add(panelCombate, COMBATE);
+
+		panelRivales = new PanelRivales();
+		contentPane.add(panelRivales, RIVALES);
+
+		panelFinal = new PanelFinalModoHistoria();
+		contentPane.add(panelFinal, FINAL);
+
+		btnSonido = new JButton("🔊");
+		btnSonido.setForeground(Color.WHITE);
+		btnSonido.setBackground(new Color(200, 40, 40));
+		btnSonido.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 22));
+		btnSonido.setMargin(new Insets(0, 0, 0, 0));
+		btnSonido.setFocusPainted(false);
+		btnSonido.setFocusable(false);
+		btnSonido.setBounds(940, 10, 50, 40);
+		getLayeredPane().add(btnSonido, JLayeredPane.PALETTE_LAYER);
 	}
 
 	public void mostrar(String pantalla) {
 		CardLayout cartas = (CardLayout) contentPane.getLayout();
 		cartas.show(contentPane, pantalla);
+		if (pantalla.equals(MENU)) {
+			Sonido.reproducir("/sonido/pantallaTitulo.wav");
+		}
+		if (pantalla.equals(SELECCION)) {
+			Sonido.reproducir("/sonido/seleccionPj.wav");
+		}
+	}
+
+	public PanelMenu getPanelMenu() {
+		return panelMenu;
 	}
 
 	public PanelSeleccion getPanelSeleccion() {
 		return panelSeleccion;
 	}
 
+	public PanelPersonajes getPanelPersonajes() {
+		return panelPersonajes;
+	}
+
+	public PanelInformacion getPanelInformacion() {
+		return panelInformacion;
+	}
+
 	public PanelCombate getPanelCombate() {
 		return panelCombate;
 	}
+
+	public PanelRivales getPanelRivales() {
+		return panelRivales;
+	}
+
+	public PanelFinalModoHistoria getPanelFinal() {
+		return panelFinal;
+	}
+
+	public JButton getBtnSonido() {
+		return btnSonido;
+	}
 }
+

@@ -4,22 +4,15 @@ public class Luchador {
 	public static final int VIDA_MAXIMA = 100;
 	public static final int CANSANCIO_MAXIMO = 100;
 
-	private String nombre;
-	private String nacionalidad;
-	private int edad;
+	private String nombre,nacionalidad;
 	private double estatura;
-	private int peso;
-	private int potencia;
-	private int velocidad;
-	private int fisico;
-	private String descripcion;
-	private String finalHistoria;
+	private int edad, peso, potencia, velocidad, fisico, vida, cansancio;
+	private String descripcion, finalHistoria;
 
-	private int vida;
-	private int cansancio;
 
 	public Luchador(String nombre, String nacionalidad, int edad, double estatura, int peso, int potencia,
 			int velocidad, int fisico, String descripcion, String finalHistoria) {
+		
 		this.nombre = nombre;
 		this.nacionalidad = nacionalidad;
 		this.edad = edad;
@@ -30,6 +23,7 @@ public class Luchador {
 		this.fisico = fisico;
 		this.descripcion = descripcion;
 		this.finalHistoria = finalHistoria;
+		
 		reiniciar();
 	}
 

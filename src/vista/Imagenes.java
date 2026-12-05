@@ -11,10 +11,18 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 
 import modelo.Luchador;
 
 public class Imagenes {
+
+	public static void ponerImagen(JLabel label, String ruta) {
+		ImageIcon imagen = new ImageIcon(Imagenes.class.getResource(ruta));
+		Image escalada = imagen.getImage().getScaledInstance(label.getWidth(), label.getHeight(), Image.SCALE_DEFAULT);
+		label.setIcon(new ImageIcon(escalada));
+	}
+
 	public static ImageIcon retrato(Luchador luchador, int ancho, int alto) {
 		URL ruta = Imagenes.class.getResource("/img/" + luchador.getNombreImagen() + ".png");
 		if (ruta != null) {
@@ -22,6 +30,18 @@ public class Imagenes {
 			return new ImageIcon(imagen.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH));
 		}
 		return new ImageIcon(dibujarProvisional(luchador, ancho, alto));
+	}
+
+	public static ImageIcon animacion(Luchador luchador, String pose, int ancho, int alto) {
+		URL ruta = Imagenes.class.getResource("/img/" + luchador.getNombreImagen() + "_" + pose + ".gif");
+		if (ruta == null) {
+			return null;
+		}
+		ImageIcon gif = new ImageIcon(ruta);
+		double escala = Math.min(1.25, Math.min((double) ancho / gif.getIconWidth(), (double) alto / gif.getIconHeight()));
+		int nuevoAncho = (int) (gif.getIconWidth() * escala);
+		int nuevoAlto = (int) (gif.getIconHeight() * escala);
+		return new ImageIcon(gif.getImage().getScaledInstance(nuevoAncho, nuevoAlto, Image.SCALE_DEFAULT));
 	}
 
 	public static ImageIcon retratoKO(Luchador luchador, int ancho, int alto) {
@@ -70,3 +90,4 @@ public class Imagenes {
 		g.drawString(texto, x, y);
 	}
 }
+

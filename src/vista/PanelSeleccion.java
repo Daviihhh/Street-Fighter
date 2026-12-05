@@ -17,26 +17,19 @@ public class PanelSeleccion extends JPanel {
 	private static final long serialVersionUID = 1L;
 	private JLabel lblTitulo;
 	private JLabel lblAviso;
-	private JButton btnRyu;
-	private JButton btnKen;
-	private JButton btnGuile;
-	private JButton btnChunLi;
-	private JButton btnHonda;
-	private JButton btnDhalsim;
-	private JButton btnBlanka;
-	private JButton btnVega;
-	private JButton btnZangief;
-	private JButton btnDeeJay;
-	private JButton btnTHawk;
-	private JButton btnCammy;
-	private JButton btnBalrog;
-	private JButton btnSagat;
+	
+	//Personajes
+	private JButton btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka;
+	private JButton btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat;
 	private JButton btnMBison;
-	private PanelFicha panelFicha;
+	
 	private JButton btnVolver;
 	private JButton btnConfirmar;
-
+	
+	private PanelFicha panelFicha;
+		
 	public PanelSeleccion() {
+		
 		setBackground(new Color(25, 25, 40));
 		setLayout(null);
 
@@ -52,6 +45,8 @@ public class PanelSeleccion extends JPanel {
 		lblAviso.setFont(new Font("Arial", Font.PLAIN, 15));
 		lblAviso.setBounds(30, 45, 560, 22);
 		add(lblAviso);
+		
+		
 
 		btnRyu = new JButton("RYU");
 		btnRyu.setVerticalTextPosition(SwingConstants.BOTTOM);
@@ -224,8 +219,14 @@ public class PanelSeleccion extends JPanel {
 		btnConfirmar.setFocusPainted(false);
 		btnConfirmar.setBounds(780, 560, 200, 45);
 		add(btnConfirmar);
+		
+		JLabel lblFondoMenu = new JLabel("");
+		lblFondoMenu.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/fondoSeleccion1.jpg");
+		add(lblFondoMenu);
 	}
 
+	//Rellenar fotos de personajes
 	public JButton[] getBotonesPersonaje() {
 		JButton[] botones = { btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka, btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat, btnMBison };
 		return botones;
@@ -237,7 +238,8 @@ public class PanelSeleccion extends JPanel {
 			botones[i].setIcon(Imagenes.retrato(personajes.get(i), 80, 80));
 		}
 	}
-
+	
+	 //-----Marcar disponibles o no de la lista.
 	public void setDisponible(int posicion, boolean disponible) {
 		JButton boton = getBotonesPersonaje()[posicion];
 		boton.setEnabled(disponible);
@@ -248,6 +250,7 @@ public class PanelSeleccion extends JPanel {
 		}
 	}
 
+	//cambiar borde del pj seleccionado 
 	public void marcarSeleccionado(int posicion) {
 		JButton[] botones = getBotonesPersonaje();
 		for (int i = 0; i < botones.length; i++) {
