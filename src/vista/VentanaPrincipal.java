@@ -1,7 +1,6 @@
 package vista;
 
 import java.awt.CardLayout;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Insets;
 
@@ -20,6 +19,7 @@ public class VentanaPrincipal extends JFrame {
 	public static final String COMBATE = "combate";
 	public static final String RIVALES = "rivales";
 	public static final String FINAL = "final";
+	public static final String OPCIONES = "opciones";
 
 	private JPanel contentPane;
 	
@@ -30,11 +30,12 @@ public class VentanaPrincipal extends JFrame {
 	private PanelCombate panelCombate;
 	private PanelRivales panelRivales;
 	private PanelFinalModoHistoria panelFinal;
-	private JButton btnSonido;
+	private PanelOpciones panelOpciones;
+	private BotonJuego btnSonido;
 
 	public VentanaPrincipal() {
 		
-		setTitle("Street Fighter - Simulador v1.0.0");
+		setTitle("Street Fighter - Simulador v1.1.0");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
 		setBounds(100, 100, 1016, 659);
@@ -64,14 +65,16 @@ public class VentanaPrincipal extends JFrame {
 		panelFinal = new PanelFinalModoHistoria();
 		contentPane.add(panelFinal, FINAL);
 
-		btnSonido = new JButton("🔊");
-		btnSonido.setForeground(Color.WHITE);
-		btnSonido.setBackground(new Color(200, 40, 40));
-		btnSonido.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 22));
+		panelOpciones = new PanelOpciones();
+		contentPane.add(panelOpciones, OPCIONES);
+
+		btnSonido = new BotonJuego("🔊");
+		btnSonido.setToolTipText("Activar o silenciar el sonido");
+		btnSonido.setColor(Estilo.GRIS);
+		btnSonido.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 20));
 		btnSonido.setMargin(new Insets(0, 0, 0, 0));
-		btnSonido.setFocusPainted(false);
 		btnSonido.setFocusable(false);
-		btnSonido.setBounds(940, 10, 50, 40);
+		btnSonido.setBounds(944, 8, 46, 40);
 		getLayeredPane().add(btnSonido, JLayeredPane.PALETTE_LAYER);
 	}
 
@@ -114,8 +117,13 @@ public class VentanaPrincipal extends JFrame {
 		return panelFinal;
 	}
 
+	public PanelOpciones getPanelOpciones() {
+		return panelOpciones;
+	}
+
 	public JButton getBtnSonido() {
 		return btnSonido;
 	}
 }
+
 

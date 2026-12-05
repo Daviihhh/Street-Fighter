@@ -9,6 +9,7 @@ import javax.swing.JOptionPane;
 
 import modelo.Accion;
 import modelo.Combate;
+import modelo.Dificultad;
 import modelo.ListaPersonajes;
 import modelo.Luchador;
 import vista.PanelCombate;
@@ -16,6 +17,7 @@ import vista.PanelFinalModoHistoria;
 import vista.PanelRivales;
 import vista.PanelInformacion;
 import vista.PanelMenu;
+import vista.PanelOpciones;
 import vista.PanelPersonajes;
 import vista.PanelSeleccion;
 import vista.Sonido;
@@ -25,6 +27,7 @@ public class Controlador {
 	private VentanaPrincipal ventana;
 	private List<Luchador> personajes;
 	private Combate combate;
+	private Dificultad dificultad = Dificultad.NORMAL;
 
 	private boolean eligiendoRival;
 	private Luchador seleccionado;
@@ -37,6 +40,7 @@ public class Controlador {
 	
 	private ArrayList<Luchador> rivales = new ArrayList<>(); // los 6 rivales del torneo
 	private int combateActual; // posición del rival actual en la lista (0 a 5)
+	private Luchador ultimoDesbloqueado; // rival desbloqueado en el último combate ganado (o null)
 
 	public Controlador() {
 		
@@ -56,6 +60,7 @@ public class Controlador {
 		configurarCombate();
 		configurarRivales();
 		configurarFinal();
+		configurarOpciones();
 
 		eligiendoRival = false;
 		modoHistoria = false;
@@ -72,6 +77,7 @@ public class Controlador {
 		panel.getBtnCombate().addActionListener(e -> empezarSeleccion());
 		panel.getBtnPersonajes().addActionListener(e -> ventana.mostrar(VentanaPrincipal.PERSONAJES));
 		panel.getBtnInformacion().addActionListener(e -> ventana.mostrar(VentanaPrincipal.INFORMACION));
+		panel.getBtnOpciones().addActionListener(e -> abrirOpciones());
 		ventana.getBtnSonido().addActionListener(e -> cambiarSonido());
 	}
 
@@ -226,8 +232,9 @@ public class Controlador {
 		}
 
 		// Combate hace una copia de los luchadores: los dos empiezan con 100 de vida y energía
-		combate = new Combate(luchadorJugador, rival);
+		combate = new Combate(luchadorJugador, rival, dificultad);
 		PanelCombate panel = ventana.getPanelCombate();
+		panel.setDificultad(dificultad);
 		panel.prepararCombate(combate.getJugador(), combate.getCpu(), titulo, esJefe);
 		if (esJefe) {
 			panel.anadirRegistro("¡CUIDADO! " + rival.getNombre() + " es el jefe final del torneo.\n");
@@ -235,56 +242,59 @@ public class Controlador {
 		ventana.mostrar(VentanaPrincipal.COMBATE);
 	}
 
-	/** Se llama cuando termina un combate del modo historia. */
+	/** Se llama cuando termina un combate del modo historia: muestra el resultado encima del combate. */
 	private void terminarCombateHistoria() {
+		PanelCombate panel = ventana.getPanelCombate();
 		Luchador rival = rivales.get(combateActual);
 
 		if (!combate.ganaJugador()) {
-			// Derrota: vuelve a la elección de luchador y la cuenta se reinicia
-			JOptionPane.showMessageDialog(ventana,
-					"DERROTA. " + rival.getNombre() + " te ha vencido.\n\n"
-							+ "Vuelves a la elección de luchador. Tendrás que ganar otra vez a 5 rivales y a "
-							+ ListaPersonajes.NOMBRE_JEFE + ".",
-					"Derrota", JOptionPane.ERROR_MESSAGE);
-			abrirSeleccion();
+			// Derrota: con REINTENTAR se vuelve a la elección de luchador y la cuenta se reinicia
+			panel.mostrarResultado(false, rival.getNombre() + " te ha vencido.\nTendrás que ganar otra vez a los 6 rivales.",
+					combate.getResumen(), "REINTENTAR >>");
 			return;
 		}
 
 		// Victoria: el rival queda desbloqueado
-		boolean nuevo = false;
+		String detalle = "Has ganado a " + rival.getNombre() + ".";
+		ultimoDesbloqueado = null;
 		if (!desbloqueados.contains(rival)) {
 			desbloqueados.add(rival);
-			nuevo = true;
+			ultimoDesbloqueado = rival;
+			detalle = "¡Nuevo personaje desbloqueado: " + rival.getNombre() + "!";
 		}
 		combateActual++;
 
 		if (combateActual == rivales.size()) {
-			// Se ha ganado al jefe: fin del modo historia
-			Luchador desbloqueado = null;
-			if (nuevo) {
-				desbloqueado = rival;
-			}
-			ventana.getPanelFinal().mostrar(luchadorJugador, desbloqueado);
-			ventana.mostrar(VentanaPrincipal.FINAL);
-			return;
-		}
-
-		String texto = "¡VICTORIA! Has ganado a " + rival.getNombre() + ".\n";
-		if (nuevo) {
-			texto += "¡Nuevo personaje desbloqueado: " + rival.getNombre() + "!\n";
-		}
-		texto += "\nCombates ganados: " + combateActual + " / " + rivales.size() + "\n";
-
-		Luchador siguiente = rivales.get(combateActual);
-		if (combateActual == rivales.size() - 1) {
-			texto += "\n¡ATENCIÓN! El siguiente combate es contra el JEFE FINAL: " + siguiente.getNombre();
-			JOptionPane.showMessageDialog(ventana, texto, "Victoria", JOptionPane.WARNING_MESSAGE);
+			panel.mostrarResultado(true, detalle + "\n¡Has ganado el torneo!", combate.getResumen(), "VER FINAL >>");
+		} else if (combateActual == rivales.size() - 1) {
+			panel.mostrarResultado(true, detalle + "\nCombates ganados: " + combateActual + " / " + rivales.size()
+					+ " · ¡Siguiente: el JEFE FINAL!", combate.getResumen(), "SIGUIENTE >>");
 		} else {
-			texto += "Siguiente rival: " + siguiente.getNombre();
-			JOptionPane.showMessageDialog(ventana, texto, "Victoria", JOptionPane.INFORMATION_MESSAGE);
+			panel.mostrarResultado(true, detalle + "\nCombates ganados: " + combateActual + " / " + rivales.size()
+					+ " · Siguiente: " + rivales.get(combateActual).getNombre(), combate.getResumen(), "SIGUIENTE >>");
 		}
+	}
 
-		empezarCombateHistoria();
+	/** Botón de continuar de la zona de resultado (OTRA VEZ, SIGUIENTE, REINTENTAR o VER FINAL). */
+	private void seguirTrasCombate() {
+		if (!modoHistoria) {
+			empezarSeleccion();
+		} else if (!combate.ganaJugador()) {
+			abrirSeleccion();
+		} else if (combateActual == rivales.size()) {
+			ventana.getPanelFinal().mostrar(luchadorJugador, ultimoDesbloqueado);
+			ventana.mostrar(VentanaPrincipal.FINAL);
+		} else {
+			empezarCombateHistoria();
+		}
+	}
+
+	private void salirTrasCombate() {
+		if (modoHistoria) {
+			salirModoHistoria();
+		} else {
+			volverAlMenu();
+		}
 	}
 
 // ----------------------------------- PANTALLA FINAL MODO HISTORIA ----------------------------
@@ -356,6 +366,37 @@ public class Controlador {
 		Teclado.asignar(panel, KeyEvent.VK_ESCAPE, panel.getBtnVolver());
 	}
 
+// ---------------------------------------- OPCIONES ----------------------------------
+
+	private void configurarOpciones() {
+		PanelOpciones panel = ventana.getPanelOpciones();
+		panel.getBtnBajarVolumen().addActionListener(e -> cambiarVolumen(-10));
+		panel.getBtnSubirVolumen().addActionListener(e -> cambiarVolumen(10));
+		panel.getBtnFacil().addActionListener(e -> elegirDificultad(Dificultad.FACIL));
+		panel.getBtnNormal().addActionListener(e -> elegirDificultad(Dificultad.NORMAL));
+		panel.getBtnDificil().addActionListener(e -> elegirDificultad(Dificultad.DIFICIL));
+		panel.getBtnVolver().addActionListener(e -> volverAlMenu());
+		Teclado.asignar(panel, KeyEvent.VK_ESCAPE, panel.getBtnVolver());
+	}
+
+	private void abrirOpciones() {
+		PanelOpciones panel = ventana.getPanelOpciones();
+		panel.mostrarVolumen(Sonido.getVolumen());
+		panel.marcarDificultad(dificultad);
+		ventana.mostrar(VentanaPrincipal.OPCIONES);
+	}
+
+	private void cambiarVolumen(int cambio) {
+		int volumen = Math.max(0, Math.min(100, Sonido.getVolumen() + cambio));
+		Sonido.setVolumen(volumen);
+		ventana.getPanelOpciones().mostrarVolumen(volumen);
+	}
+
+	private void elegirDificultad(Dificultad nueva) {
+		dificultad = nueva;
+		ventana.getPanelOpciones().marcarDificultad(dificultad);
+	}
+
 // ---------------------------------------- COMBATE ----------------------------------
 
 	private void configurarCombate() {
@@ -364,8 +405,8 @@ public class Controlador {
 		panel.getBtnDefender().addActionListener(e -> jugarTurno(Accion.DEFENDER));
 		panel.getBtnDescansar().addActionListener(e -> jugarTurno(Accion.DESCANSAR));
 		panel.getBtnAbandonar().addActionListener(e -> abandonarCombate());
-		panel.getBtnNuevoCombate().addActionListener(e -> empezarSeleccion());
-		panel.getBtnMenu().addActionListener(e -> volverAlMenu());
+		panel.getBtnNuevoCombate().addActionListener(e -> seguirTrasCombate());
+		panel.getBtnMenu().addActionListener(e -> salirTrasCombate());
 
 		Teclado.asignar(panel, KeyEvent.VK_A, panel.getBtnAtacar());
 		Teclado.asignar(panel, KeyEvent.VK_D, panel.getBtnDefender());
@@ -375,7 +416,8 @@ public class Controlador {
 	}
 
 	private void empezarCombate(Luchador jugador, Luchador cpu) {
-		combate = new Combate(jugador, cpu);
+		combate = new Combate(jugador, cpu, dificultad);
+		ventana.getPanelCombate().setDificultad(dificultad);
 		ventana.getPanelCombate().prepararCombate(combate.getJugador(), combate.getCpu(), "COMBATE", false);
 		ventana.mostrar(VentanaPrincipal.COMBATE);
 	}
@@ -405,7 +447,11 @@ public class Controlador {
 	    }
 
 	    // Enfrentamiento: resultado, resumen y botones OTRA VEZ / MENÚ
-	    panel.mostrarResultado(combate.ganaJugador(), combate.getResumen());
+	    String detalle = "Has ganado a " + combate.getCpu().getNombre() + ".";
+	    if (!combate.ganaJugador()) {
+	        detalle = combate.getCpu().getNombre() + " te ha vencido.";
+	    }
+	    panel.mostrarResultado(combate.ganaJugador(), detalle, combate.getResumen(), "OTRA VEZ");
 	}
 
 	private void abandonarCombate() {
@@ -422,4 +468,5 @@ public class Controlador {
 	}
 
 }
+
 

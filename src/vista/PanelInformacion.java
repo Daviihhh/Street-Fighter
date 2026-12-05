@@ -2,9 +2,7 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -18,27 +16,28 @@ public class PanelInformacion extends JPanel {
 
 	private JPanel panelContenido;
 	private int siguienteY = 0; // dónde se coloca la siguiente tarjeta
-	private JButton btnVolver;
+	private BotonJuego btnVolver;
 
 	public PanelInformacion() {
-		setBackground(new Color(25, 25, 40));
+		setBackground(Estilo.FONDO);
 		setLayout(null);
 
-		JLabel lblTitulo = new JLabel("INFORMACIÓN Y AYUDA");
+		TextoJuego lblTitulo = new TextoJuego("INFORMACIÓN Y AYUDA");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTitulo.setForeground(new Color(255, 200, 0));
-		lblTitulo.setFont(new Font("Arial", Font.BOLD, 30));
-		lblTitulo.setBounds(0, 15, 1000, 40);
+		lblTitulo.setForeground(Estilo.AMARILLO);
+		lblTitulo.setFont(Estilo.titulo(40));
+		lblTitulo.setBounds(0, 4, 1000, 54);
 		add(lblTitulo);
 
 		// Las tarjetas van una debajo de otra dentro de una zona con scroll
 		panelContenido = new JPanel();
-		panelContenido.setBackground(new Color(25, 25, 40));
+		panelContenido.setOpaque(false);
 		panelContenido.setLayout(null);
 
 		JScrollPane scrollContenido = new JScrollPane(panelContenido);
 		scrollContenido.setBorder(null);
-		scrollContenido.getViewport().setBackground(new Color(25, 25, 40));
+		scrollContenido.setOpaque(false);
+		scrollContenido.getViewport().setOpaque(false);
 		scrollContenido.getVerticalScrollBar().setUnitIncrement(20);
 		scrollContenido.setBounds(40, 70, 920, 475);
 		add(scrollContenido);
@@ -100,6 +99,13 @@ public class PanelInformacion extends JPanel {
 				+ "<p>· En el modo historia guarda fuerzas para el sexto combate: <b>M.Bison</b> "
 				+ "tiene buenos atributos en todo.</p>");
 
+		crearTarjeta("DIFICULTAD",
+				"<p>Se elige en <b>OPCIONES</b>, desde el menú principal.</p><br>"
+				+ "<p>· <b>FÁCIL</b>: la CPU elige al azar, tus golpes no fallan por cansancio (si te falta energía salen más flojos) "
+				+ "y la CPU te quita un 25% menos de vida.</p>"
+				+ "<p>· <b>NORMAL</b>: la CPU piensa su jugada la mitad de los turnos y te quita un 10% menos de vida.</p>"
+				+ "<p>· <b>DIFÍCIL</b>: la CPU piensa su jugada todos los turnos.</p>");
+
 		crearTarjeta("CONTROLES",
 				"<table cellpadding='4'>"
 				+ "<tr><td><b>A</b></td><td>Atacar</td></tr>"
@@ -112,13 +118,10 @@ public class PanelInformacion extends JPanel {
 
 		panelContenido.setPreferredSize(new Dimension(ANCHO_TARJETA, siguienteY));
 
-		btnVolver = new JButton("<< VOLVER (Esc)");
+		btnVolver = new BotonJuego("<< VOLVER (Esc)");
 		btnVolver.setToolTipText("Volver al menú");
-		btnVolver.setForeground(Color.WHITE);
-		btnVolver.setBackground(new Color(200, 40, 40));
-		btnVolver.setFont(new Font("Arial", Font.BOLD, 18));
-		btnVolver.setFocusPainted(false);
-		btnVolver.setBounds(40, 560, 240, 45);
+		btnVolver.setColor(Estilo.GRIS);
+		btnVolver.setBounds(40, 560, 240, 48);
 		add(btnVolver);
 		JLabel lblFondoMenu = new JLabel("");
 		lblFondoMenu.setBounds(0, 0, 1000, 620);
@@ -134,26 +137,25 @@ public class PanelInformacion extends JPanel {
 		String texto = textoHtml.replace("<b>", "<b style='color:#FFC800'>");
 
 		JLabel lblTexto = new JLabel("<html><body style='width:660px; color:white'>" + texto + "</body></html>");
-		lblTexto.setFont(new Font("Arial", Font.PLAIN, 14));
+		lblTexto.setFont(Estilo.texto(15));
 		lblTexto.setVerticalAlignment(SwingConstants.TOP);
 		int altoTexto = lblTexto.getPreferredSize().height;
 		lblTexto.setBounds(15, 52, ANCHO_TARJETA - 30, altoTexto);
 
-		JPanel tarjeta = new JPanel();
-		tarjeta.setLayout(null);
-		tarjeta.setBackground(new Color(40, 40, 62));
-		tarjeta.setBorder(BorderFactory.createLineBorder(new Color(200, 40, 40), 2));
+		PanelOscuro tarjeta = new PanelOscuro();
+		tarjeta.setBackground(new Color(10, 10, 20, 215));
+		tarjeta.setBorde(Estilo.ROJO);
 		tarjeta.setBounds(0, siguienteY, ANCHO_TARJETA, 52 + altoTexto + 15);
 		panelContenido.add(tarjeta);
 
 		JLabel lblTitulo = new JLabel(titulo);
-		lblTitulo.setForeground(new Color(255, 200, 0));
-		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
+		lblTitulo.setForeground(Estilo.AMARILLO);
+		lblTitulo.setFont(Estilo.titulo(24));
 		lblTitulo.setBounds(15, 10, ANCHO_TARJETA - 30, 28);
 		tarjeta.add(lblTitulo);
 
 		JPanel linea = new JPanel();
-		linea.setBackground(new Color(200, 40, 40));
+		linea.setBackground(Estilo.ROJO);
 		linea.setBounds(15, 40, ANCHO_TARJETA - 30, 3);
 		tarjeta.add(linea);
 
@@ -166,3 +168,4 @@ public class PanelInformacion extends JPanel {
 		return btnVolver;
 	}
 }
+

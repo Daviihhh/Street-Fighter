@@ -1,7 +1,6 @@
 package vista;
 
 import java.awt.Color;
-import java.awt.Font;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -11,75 +10,80 @@ import javax.swing.SwingConstants;
 public class PanelMenu extends JPanel {//panel sencillo principal.
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private JButton btnModoHistoria, btnModoCombate, btnInfoMenuPersonajes, btnMenuInformacion;
+	private BotonJuego btnOpciones;
 
 	public PanelMenu() {
-		
-		setBackground(new Color(25, 25, 40));
+
+		setBackground(Estilo.FONDO);
 		setLayout(null);
 
-		JLabel lblTituloSubMenu = new JLabel("STREET FIGHTER");
+		TextoJuego lblTituloSubMenu = new TextoJuego("STREET FIGHTER");
 		lblTituloSubMenu.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTituloSubMenu.setForeground(new Color(255, 200, 0));
-		lblTituloSubMenu.setFont(new Font("Arial", Font.BOLD, 72));
-		lblTituloSubMenu.setBounds(0, 60, 1000, 90);
+		lblTituloSubMenu.setForeground(Estilo.AMARILLO);
+		lblTituloSubMenu.setFont(Estilo.titulo(96));
+		lblTituloSubMenu.setBounds(0, 30, 1000, 130);
 		add(lblTituloSubMenu);
 
-		JLabel lblSubtitulo = new JLabel("SIMULADOR DE COMBATES");
+		TextoJuego lblSubtitulo = new TextoJuego("SIMULADOR DE COMBATES");
 		lblSubtitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubtitulo.setForeground(new Color(200, 40, 40));
-		lblSubtitulo.setFont(new Font("Arial", Font.BOLD, 24));
-		lblSubtitulo.setBounds(0, 150, 1000, 35);
+		lblSubtitulo.setForeground(Estilo.ROJO);
+		lblSubtitulo.setFont(Estilo.titulo(30));
+		lblSubtitulo.setBounds(0, 155, 1000, 45);
 		add(lblSubtitulo);
 
-		btnModoHistoria = new JButton("MODO HISTORIA");
+		btnModoHistoria = new BotonJuego("MODO HISTORIA");
 		btnModoHistoria.setToolTipText("Enfréntate a todos los luchadores hasta llegar al jefe final.");
-		btnModoHistoria.setForeground(Color.WHITE);
-		btnModoHistoria.setBackground(new Color(200, 40, 40));
-		btnModoHistoria.setFont(new Font("Arial", Font.BOLD, 20));
-		btnModoHistoria.setFocusPainted(false);
-		btnModoHistoria.setBounds(360, 240, 280, 50);
+		btnModoHistoria.setFont(Estilo.titulo(24));
+		btnModoHistoria.setBounds(350, 222, 300, 52);
 		add(btnModoHistoria);
 
-		btnModoCombate = new JButton("COMBATE");
+		btnModoCombate = new BotonJuego("COMBATE");
 		btnModoCombate.setToolTipText("Combate 1 contra 1 con el luchador que elijas.");
-		btnModoCombate.setForeground(Color.WHITE);
-		btnModoCombate.setBackground(new Color(200, 40, 40));
-		btnModoCombate.setFont(new Font("Arial", Font.BOLD, 20));
-		btnModoCombate.setFocusPainted(false);
-		btnModoCombate.setBounds(360, 305, 280, 50);
+		btnModoCombate.setFont(Estilo.titulo(24));
+		btnModoCombate.setBounds(350, 282, 300, 52);
 		add(btnModoCombate);
 
-		btnInfoMenuPersonajes = new JButton("PERSONAJES");
+		btnInfoMenuPersonajes = new BotonJuego("PERSONAJES");
 		btnInfoMenuPersonajes.setToolTipText("Consulta la ficha de cada luchador.");
-		btnInfoMenuPersonajes.setForeground(Color.WHITE);
-		btnInfoMenuPersonajes.setBackground(new Color(200, 40, 40));
-		btnInfoMenuPersonajes.setFont(new Font("Arial", Font.BOLD, 20));
-		btnInfoMenuPersonajes.setFocusPainted(false);
-		btnInfoMenuPersonajes.setBounds(360, 370, 280, 50);
+		btnInfoMenuPersonajes.setFont(Estilo.titulo(24));
+		btnInfoMenuPersonajes.setBounds(350, 342, 300, 52);
 		add(btnInfoMenuPersonajes);
 
-		btnMenuInformacion = new JButton("INFORMACIÓN");
+		btnMenuInformacion = new BotonJuego("INFORMACIÓN");
 		btnMenuInformacion.setToolTipText("Reglas del juego y controles.");
-		btnMenuInformacion.setForeground(Color.WHITE);
-		btnMenuInformacion.setBackground(new Color(200, 40, 40));
-		btnMenuInformacion.setFont(new Font("Arial", Font.BOLD, 20));
-		btnMenuInformacion.setFocusPainted(false);
-		btnMenuInformacion.setBounds(360, 435, 280, 50);
+		btnMenuInformacion.setFont(Estilo.titulo(24));
+		btnMenuInformacion.setBounds(350, 402, 300, 52);
 		add(btnMenuInformacion);
 
-		JLabel lblPie = new JLabel("Elige una opción para empezar");
+		btnOpciones = new BotonJuego("OPCIONES");
+		btnOpciones.setToolTipText("Volumen y dificultad.");
+		btnOpciones.setColor(Estilo.GRIS);
+		btnOpciones.setFont(Estilo.titulo(24));
+		btnOpciones.setBounds(350, 462, 300, 52);
+		add(btnOpciones);
+
+		PanelOscuro panelBotones = new PanelOscuro();
+		panelBotones.setBounds(320, 202, 360, 332);
+		add(panelBotones);
+
+		TextoJuego lblPie = new TextoJuego("Elige una opción para empezar");
 		lblPie.setHorizontalAlignment(SwingConstants.CENTER);
 		lblPie.setForeground(Color.WHITE);
-		lblPie.setFont(new Font("Arial", Font.BOLD, 15));
-		lblPie.setBounds(0, 540, 1000, 25);
+		lblPie.setFont(Estilo.negrita(18));
+		lblPie.setBounds(0, 545, 1000, 30);
 		add(lblPie);
-		
+
 		JLabel lblFondoMenu = new JLabel("");
 		lblFondoMenu.setBounds(0, 0, 1000, 620);
 		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/fondoInicio.gif");
 		add(lblFondoMenu);
+	}
+
+	@Override
+	public boolean isOptimizedDrawingEnabled() {
+		return false;
 	}
 
 	public JButton getBtnHistoria() {
@@ -97,4 +101,9 @@ public class PanelMenu extends JPanel {//panel sencillo principal.
 	public JButton getBtnInformacion() {
 		return btnMenuInformacion;
 	}
+
+	public JButton getBtnOpciones() {
+		return btnOpciones;
+	}
 }
+
