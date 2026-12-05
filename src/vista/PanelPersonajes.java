@@ -1,9 +1,9 @@
 package vista;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -26,32 +26,36 @@ public class PanelPersonajes extends JPanel {
 	private JList<Luchador> listaPersonajes;
 
 	private JLabel lblRetrato;
-	private JTextField txtNombre, txtNacionalidad, txtEdad, txtEstatura, txtPeso, txtPotencia, txtVelocidad, txtFisico;
+	private JTextField txtNombre, txtNacionalidad, txtEdad, txtEstatura, txtPeso;
+	private BarraJuego barPotencia, barVelocidad, barFisico;
 	private JTextArea txtDescripcion;
 
-	private JButton btnVolver;
+	private BotonJuego btnVolver;
 
 	public PanelPersonajes() {
-		setBackground(new Color(25, 25, 40));
+		setBackground(Estilo.FONDO);
 		setLayout(null);
 
-		JLabel lblTitulo = new JLabel("PERSONAJES");
+		TextoJuego lblTitulo = new TextoJuego("PERSONAJES");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTitulo.setForeground(new Color(255, 200, 0));
-		lblTitulo.setFont(new Font("Arial", Font.BOLD, 30));
-		lblTitulo.setBounds(0, 15, 1000, 40);
+		lblTitulo.setForeground(Estilo.AMARILLO);
+		lblTitulo.setFont(Estilo.titulo(40));
+		lblTitulo.setBounds(0, 4, 1000, 54);
 		add(lblTitulo);
 
 		// ---------- LISTA ----------
 		modeloLista = new DefaultListModel<>();
 		listaPersonajes = new JList<>(modeloLista);
 		listaPersonajes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		listaPersonajes.setFont(new Font("Arial", Font.BOLD, 20));
+		listaPersonajes.setFont(Estilo.titulo(22));
 		listaPersonajes.setFixedCellHeight(40);
-		listaPersonajes.setSelectionBackground(new Color(200, 40, 40));
+		listaPersonajes.setBackground(new Color(20, 20, 34));
+		listaPersonajes.setForeground(Color.WHITE);
+		listaPersonajes.setSelectionBackground(Estilo.ROJO);
 		listaPersonajes.setSelectionForeground(Color.WHITE);
 
 		JScrollPane scrollLista = new JScrollPane(listaPersonajes);
+		scrollLista.setBorder(BorderFactory.createLineBorder(Estilo.AMARILLO, 2));
 		scrollLista.setBounds(40, 70, 220, 475);
 		add(scrollLista);
 
@@ -66,34 +70,40 @@ public class PanelPersonajes extends JPanel {
 		txtEstatura = crearCampo("Estatura (m)", 500, 175);
 		txtPeso = crearCampo("Peso (kg)", 500, 210);
 
-		txtPotencia = crearCampo("Potencia", 290, 270);
-		txtVelocidad = crearCampo("Velocidad", 290, 305);
-		txtFisico = crearCampo("Físico", 290, 340);
+		barPotencia = crearBarra("Potencia", 270, Estilo.ROJO);
+		barVelocidad = crearBarra("Velocidad", 305, Estilo.AZUL);
+		barFisico = crearBarra("Físico", 340, Estilo.VERDE);
 
-		JLabel lblDescripcion = new JLabel("Descripción");
-		lblDescripcion.setForeground(Color.WHITE);
-		lblDescripcion.setFont(new Font("Arial", Font.BOLD, 15));
-		lblDescripcion.setBounds(290, 380, 200, 22);
+		JLabel lblDescripcion = new JLabel("DESCRIPCIÓN");
+		lblDescripcion.setForeground(Estilo.AMARILLO);
+		lblDescripcion.setFont(Estilo.titulo(18));
+		lblDescripcion.setBounds(290, 378, 200, 26);
 		add(lblDescripcion);
 
 		txtDescripcion = new JTextArea();
 		txtDescripcion.setEditable(false);
 		txtDescripcion.setLineWrap(true);
 		txtDescripcion.setWrapStyleWord(true);
-		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
+		txtDescripcion.setFont(Estilo.texto(15));
+		txtDescripcion.setOpaque(false);
+		txtDescripcion.setForeground(Color.WHITE);
 
 		JScrollPane scrollDescripcion = new JScrollPane(txtDescripcion);
+		scrollDescripcion.setOpaque(false);
+		scrollDescripcion.getViewport().setOpaque(false);
+		scrollDescripcion.setBorder(null);
 		scrollDescripcion.setBounds(290, 405, 670, 140);
 		add(scrollDescripcion);
 
+		PanelOscuro panelFicha = new PanelOscuro();
+		panelFicha.setBounds(275, 60, 700, 495);
+		add(panelFicha);
+
 		// ---------- VOLVER ----------
-		btnVolver = new JButton("<< VOLVER (Esc)");
+		btnVolver = new BotonJuego("<< VOLVER (Esc)");
 		btnVolver.setToolTipText("Volver al menú");
-		btnVolver.setForeground(Color.WHITE);
-		btnVolver.setBackground(new Color(200, 40, 40));
-		btnVolver.setFont(new Font("Arial", Font.BOLD, 18));
-		btnVolver.setFocusPainted(false);
-		btnVolver.setBounds(40, 560, 240, 45);
+		btnVolver.setColor(Estilo.GRIS);
+		btnVolver.setBounds(40, 560, 240, 48);
 		add(btnVolver);
 		JLabel lblFondoMenu = new JLabel("");
 		lblFondoMenu.setBounds(0, 0, 1000, 620);
@@ -104,19 +114,37 @@ public class PanelPersonajes extends JPanel {
 	// Crea una etiqueta y su caja de texto (solo lectura) en la posición x, y
 	private JTextField crearCampo(String texto, int x, int y) {
 		JLabel etiqueta = new JLabel(texto);
-		etiqueta.setForeground(Color.WHITE);
-		etiqueta.setFont(new Font("Arial", Font.BOLD, 15));
+		etiqueta.setForeground(Estilo.AMARILLO);
+		etiqueta.setFont(Estilo.titulo(17));
 		etiqueta.setBounds(x, y, 120, 28);
 		add(etiqueta);
 
 		JTextField campo = new JTextField();
 		campo.setEditable(false);
-		campo.setFont(new Font("Arial", Font.PLAIN, 15));
+		campo.setFont(Estilo.texto(15));
+		campo.setForeground(Color.WHITE);
+		campo.setBackground(new Color(20, 20, 34));
+		campo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(90, 90, 120)), BorderFactory.createEmptyBorder(0, 8, 0, 8)));
 		campo.setBounds(x + 125, y, 200, 28);
 		add(campo);
 		return campo;
 	}
 
+
+	private BarraJuego crearBarra(String texto, int y, Color color) {
+		JLabel etiqueta = new JLabel(texto);
+		etiqueta.setForeground(Estilo.AMARILLO);
+		etiqueta.setFont(Estilo.titulo(17));
+		etiqueta.setBounds(290, y, 120, 28);
+		add(etiqueta);
+
+		BarraJuego barra = new BarraJuego();
+		barra.setMaximum(40);
+		barra.setForeground(color);
+		barra.setBounds(415, y + 2, 410, 24);
+		add(barra);
+		return barra;
+	}
 
 	//rellenar ArrayList personajes
 	public void mostrarLista(List<Luchador> personajes) {
@@ -134,9 +162,12 @@ public class PanelPersonajes extends JPanel {
 		txtEdad.setText(luchador.getEdad() + " años");
 		txtEstatura.setText(String.valueOf(luchador.getEstatura()));
 		txtPeso.setText(String.valueOf(luchador.getPeso()));
-		txtPotencia.setText(String.valueOf(luchador.getPotencia()));
-		txtVelocidad.setText(String.valueOf(luchador.getVelocidad()));
-		txtFisico.setText(String.valueOf(luchador.getFisico()));
+		barPotencia.setValue(luchador.getPotencia());
+		barPotencia.setString(String.valueOf(luchador.getPotencia()));
+		barVelocidad.setValue(luchador.getVelocidad());
+		barVelocidad.setString(String.valueOf(luchador.getVelocidad()));
+		barFisico.setValue(luchador.getFisico());
+		barFisico.setString(String.valueOf(luchador.getFisico()));
 		txtDescripcion.setText(luchador.getDescripcion());
 		txtDescripcion.setCaretPosition(0);
 	}
@@ -149,3 +180,4 @@ public class PanelPersonajes extends JPanel {
 		return btnVolver;
 	}
 }
+

@@ -1,10 +1,8 @@
 package vista;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.util.List;
 
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -15,186 +13,156 @@ import modelo.Luchador;
 public class PanelSeleccion extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JLabel lblTitulo;
-	private JLabel lblAviso;
+	private TextoJuego lblTitulo;
+	private TextoJuego lblAviso;
 	
 	//Personajes
-	private JButton btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka;
-	private JButton btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat;
-	private JButton btnMBison;
+	private BotonJuego btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka;
+	private BotonJuego btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat;
+	private BotonJuego btnMBison;
 	
-	private JButton btnVolver;
-	private JButton btnConfirmar;
+	private BotonJuego btnVolver;
+	private BotonJuego btnConfirmar;
 	
 	private PanelFicha panelFicha;
 		
 	public PanelSeleccion() {
 		
-		setBackground(new Color(25, 25, 40));
+		setBackground(Estilo.FONDO);
 		setLayout(null);
 
-		lblTitulo = new JLabel("ELIGE TU LUCHADOR");
+		lblTitulo = new TextoJuego("ELIGE TU LUCHADOR");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTitulo.setForeground(new Color(255, 200, 0));
-		lblTitulo.setFont(new Font("Arial", Font.BOLD, 22));
-		lblTitulo.setBounds(0, 10, 1000, 35);
+		lblTitulo.setForeground(Estilo.AMARILLO);
+		lblTitulo.setFont(Estilo.titulo(34));
+		lblTitulo.setBounds(0, 4, 1000, 46);
 		add(lblTitulo);
 
-		lblAviso = new JLabel("");
+		lblAviso = new TextoJuego("");
 		lblAviso.setForeground(Color.WHITE);
-		lblAviso.setFont(new Font("Arial", Font.PLAIN, 15));
-		lblAviso.setBounds(30, 45, 560, 22);
+		lblAviso.setFont(Estilo.negrita(16));
+		lblAviso.setBounds(30, 46, 560, 26);
 		add(lblAviso);
 		
 		
 
-		btnRyu = new JButton("RYU");
+		btnRyu = new BotonJuego("RYU");
+		btnRyu.setColor(Estilo.GRIS);
+		btnRyu.setFont(Estilo.titulo(17));
 		btnRyu.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnRyu.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnRyu.setForeground(Color.WHITE);
-		btnRyu.setBackground(new Color(40, 40, 60));
-		btnRyu.setFont(new Font("Arial", Font.BOLD, 15));
-		btnRyu.setFocusPainted(false);
 		btnRyu.setBounds(30, 75, 106, 151);
 		add(btnRyu);
 
-		btnKen = new JButton("KEN");
+		btnKen = new BotonJuego("KEN");
+		btnKen.setColor(Estilo.GRIS);
+		btnKen.setFont(Estilo.titulo(17));
 		btnKen.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnKen.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnKen.setForeground(Color.WHITE);
-		btnKen.setBackground(new Color(40, 40, 60));
-		btnKen.setFont(new Font("Arial", Font.BOLD, 15));
-		btnKen.setFocusPainted(false);
 		btnKen.setBounds(144, 75, 106, 151);
 		add(btnKen);
 
-		btnGuile = new JButton("GUILE");
+		btnGuile = new BotonJuego("GUILE");
+		btnGuile.setColor(Estilo.GRIS);
+		btnGuile.setFont(Estilo.titulo(17));
 		btnGuile.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnGuile.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnGuile.setForeground(Color.WHITE);
-		btnGuile.setBackground(new Color(40, 40, 60));
-		btnGuile.setFont(new Font("Arial", Font.BOLD, 15));
-		btnGuile.setFocusPainted(false);
 		btnGuile.setBounds(258, 75, 106, 151);
 		add(btnGuile);
 
-		btnChunLi = new JButton("CHUN-LI");
+		btnChunLi = new BotonJuego("CHUN-LI");
+		btnChunLi.setColor(Estilo.GRIS);
+		btnChunLi.setFont(Estilo.titulo(17));
 		btnChunLi.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnChunLi.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnChunLi.setForeground(Color.WHITE);
-		btnChunLi.setBackground(new Color(40, 40, 60));
-		btnChunLi.setFont(new Font("Arial", Font.BOLD, 15));
-		btnChunLi.setFocusPainted(false);
 		btnChunLi.setBounds(372, 75, 106, 151);
 		add(btnChunLi);
 
-		btnHonda = new JButton("HONDA");
+		btnHonda = new BotonJuego("HONDA");
+		btnHonda.setColor(Estilo.GRIS);
+		btnHonda.setFont(Estilo.titulo(17));
 		btnHonda.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnHonda.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnHonda.setForeground(Color.WHITE);
-		btnHonda.setBackground(new Color(40, 40, 60));
-		btnHonda.setFont(new Font("Arial", Font.BOLD, 15));
-		btnHonda.setFocusPainted(false);
 		btnHonda.setBounds(486, 75, 106, 151);
 		add(btnHonda);
 
-		btnDhalsim = new JButton("DHALSIM");
+		btnDhalsim = new BotonJuego("DHALSIM");
+		btnDhalsim.setColor(Estilo.GRIS);
+		btnDhalsim.setFont(Estilo.titulo(17));
 		btnDhalsim.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnDhalsim.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnDhalsim.setForeground(Color.WHITE);
-		btnDhalsim.setBackground(new Color(40, 40, 60));
-		btnDhalsim.setFont(new Font("Arial", Font.BOLD, 15));
-		btnDhalsim.setFocusPainted(false);
 		btnDhalsim.setBounds(30, 234, 106, 151);
 		add(btnDhalsim);
 
-		btnBlanka = new JButton("BLANKA");
+		btnBlanka = new BotonJuego("BLANKA");
+		btnBlanka.setColor(Estilo.GRIS);
+		btnBlanka.setFont(Estilo.titulo(17));
 		btnBlanka.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnBlanka.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnBlanka.setForeground(Color.WHITE);
-		btnBlanka.setBackground(new Color(40, 40, 60));
-		btnBlanka.setFont(new Font("Arial", Font.BOLD, 15));
-		btnBlanka.setFocusPainted(false);
 		btnBlanka.setBounds(144, 234, 106, 151);
 		add(btnBlanka);
 
-		btnVega = new JButton("VEGA");
+		btnVega = new BotonJuego("VEGA");
+		btnVega.setColor(Estilo.GRIS);
+		btnVega.setFont(Estilo.titulo(17));
 		btnVega.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnVega.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnVega.setForeground(Color.WHITE);
-		btnVega.setBackground(new Color(40, 40, 60));
-		btnVega.setFont(new Font("Arial", Font.BOLD, 15));
-		btnVega.setFocusPainted(false);
 		btnVega.setBounds(258, 234, 106, 151);
 		add(btnVega);
 
-		btnZangief = new JButton("ZANGIEF");
+		btnZangief = new BotonJuego("ZANGIEF");
+		btnZangief.setColor(Estilo.GRIS);
+		btnZangief.setFont(Estilo.titulo(17));
 		btnZangief.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnZangief.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnZangief.setForeground(Color.WHITE);
-		btnZangief.setBackground(new Color(40, 40, 60));
-		btnZangief.setFont(new Font("Arial", Font.BOLD, 15));
-		btnZangief.setFocusPainted(false);
 		btnZangief.setBounds(372, 234, 106, 151);
 		add(btnZangief);
 
-		btnDeeJay = new JButton("DEE JAY");
+		btnDeeJay = new BotonJuego("DEE JAY");
+		btnDeeJay.setColor(Estilo.GRIS);
+		btnDeeJay.setFont(Estilo.titulo(17));
 		btnDeeJay.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnDeeJay.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnDeeJay.setForeground(Color.WHITE);
-		btnDeeJay.setBackground(new Color(40, 40, 60));
-		btnDeeJay.setFont(new Font("Arial", Font.BOLD, 15));
-		btnDeeJay.setFocusPainted(false);
 		btnDeeJay.setBounds(486, 234, 106, 151);
 		add(btnDeeJay);
 
-		btnTHawk = new JButton("T.HAWK");
+		btnTHawk = new BotonJuego("T.HAWK");
+		btnTHawk.setColor(Estilo.GRIS);
+		btnTHawk.setFont(Estilo.titulo(17));
 		btnTHawk.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnTHawk.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnTHawk.setForeground(Color.WHITE);
-		btnTHawk.setBackground(new Color(40, 40, 60));
-		btnTHawk.setFont(new Font("Arial", Font.BOLD, 15));
-		btnTHawk.setFocusPainted(false);
 		btnTHawk.setBounds(30, 393, 106, 151);
 		add(btnTHawk);
 
-		btnCammy = new JButton("CAMMY");
+		btnCammy = new BotonJuego("CAMMY");
+		btnCammy.setColor(Estilo.GRIS);
+		btnCammy.setFont(Estilo.titulo(17));
 		btnCammy.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnCammy.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnCammy.setForeground(Color.WHITE);
-		btnCammy.setBackground(new Color(40, 40, 60));
-		btnCammy.setFont(new Font("Arial", Font.BOLD, 15));
-		btnCammy.setFocusPainted(false);
 		btnCammy.setBounds(144, 393, 106, 151);
 		add(btnCammy);
 
-		btnBalrog = new JButton("BALROG");
+		btnBalrog = new BotonJuego("BALROG");
+		btnBalrog.setColor(Estilo.GRIS);
+		btnBalrog.setFont(Estilo.titulo(17));
 		btnBalrog.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnBalrog.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnBalrog.setForeground(Color.WHITE);
-		btnBalrog.setBackground(new Color(40, 40, 60));
-		btnBalrog.setFont(new Font("Arial", Font.BOLD, 15));
-		btnBalrog.setFocusPainted(false);
 		btnBalrog.setBounds(258, 393, 106, 151);
 		add(btnBalrog);
 
-		btnSagat = new JButton("SAGAT");
+		btnSagat = new BotonJuego("SAGAT");
+		btnSagat.setColor(Estilo.GRIS);
+		btnSagat.setFont(Estilo.titulo(17));
 		btnSagat.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnSagat.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnSagat.setForeground(Color.WHITE);
-		btnSagat.setBackground(new Color(40, 40, 60));
-		btnSagat.setFont(new Font("Arial", Font.BOLD, 15));
-		btnSagat.setFocusPainted(false);
 		btnSagat.setBounds(372, 393, 106, 151);
 		add(btnSagat);
 
-		btnMBison = new JButton("M.BISON");
+		btnMBison = new BotonJuego("M.BISON");
+		btnMBison.setColor(Estilo.GRIS);
+		btnMBison.setFont(Estilo.titulo(17));
 		btnMBison.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnMBison.setHorizontalTextPosition(SwingConstants.CENTER);
-		btnMBison.setForeground(Color.WHITE);
-		btnMBison.setBackground(new Color(40, 40, 60));
-		btnMBison.setFont(new Font("Arial", Font.BOLD, 15));
-		btnMBison.setFocusPainted(false);
 		btnMBison.setBounds(486, 393, 106, 151);
 		add(btnMBison);
 
@@ -202,22 +170,15 @@ public class PanelSeleccion extends JPanel {
 		panelFicha.setBounds(600, 75, 380, 470);
 		add(panelFicha);
 
-		btnVolver = new JButton("<< VOLVER");
+		btnVolver = new BotonJuego("<< VOLVER");
 		btnVolver.setToolTipText("Volver a la pantalla anterior (Esc)");
-		btnVolver.setForeground(Color.WHITE);
-		btnVolver.setBackground(new Color(200, 40, 40));
-		btnVolver.setFont(new Font("Arial", Font.BOLD, 18));
-		btnVolver.setFocusPainted(false);
-		btnVolver.setBounds(30, 560, 200, 45);
+		btnVolver.setColor(Estilo.GRIS);
+		btnVolver.setBounds(30, 560, 200, 48);
 		add(btnVolver);
 
-		btnConfirmar = new JButton("¡A LUCHAR! >>");
+		btnConfirmar = new BotonJuego("¡A LUCHAR! >>");
 		btnConfirmar.setToolTipText("Confirmar el luchador seleccionado (Intro)");
-		btnConfirmar.setForeground(Color.WHITE);
-		btnConfirmar.setBackground(new Color(200, 40, 40));
-		btnConfirmar.setFont(new Font("Arial", Font.BOLD, 18));
-		btnConfirmar.setFocusPainted(false);
-		btnConfirmar.setBounds(780, 560, 200, 45);
+		btnConfirmar.setBounds(780, 560, 200, 48);
 		add(btnConfirmar);
 		
 		JLabel lblFondoMenu = new JLabel("");
@@ -227,8 +188,8 @@ public class PanelSeleccion extends JPanel {
 	}
 
 	//Rellenar fotos de personajes
-	public JButton[] getBotonesPersonaje() {
-		JButton[] botones = { btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka, btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat, btnMBison };
+	public BotonJuego[] getBotonesPersonaje() {
+		BotonJuego[] botones = { btnRyu, btnKen, btnGuile, btnChunLi, btnHonda, btnDhalsim, btnBlanka, btnVega, btnZangief, btnDeeJay, btnTHawk, btnCammy, btnBalrog, btnSagat, btnMBison };
 		return botones;
 	}
 
@@ -252,13 +213,9 @@ public class PanelSeleccion extends JPanel {
 
 	//cambiar borde del pj seleccionado 
 	public void marcarSeleccionado(int posicion) {
-		JButton[] botones = getBotonesPersonaje();
+		BotonJuego[] botones = getBotonesPersonaje();
 		for (int i = 0; i < botones.length; i++) {
-			if (i == posicion) {
-				botones[i].setBorder(BorderFactory.createLineBorder(new Color(255, 200, 0), 4));
-			} else {
-				botones[i].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY, 1));
-			}
+			botones[i].setSeleccionado(i == posicion);
 		}
 	}
 
@@ -282,3 +239,4 @@ public class PanelSeleccion extends JPanel {
 		return btnConfirmar;
 	}
 }
+

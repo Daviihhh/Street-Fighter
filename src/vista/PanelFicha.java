@@ -1,114 +1,110 @@
 package vista;
 
 import java.awt.Color;
-import java.awt.Font;
 
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 import modelo.Luchador;
 
-public class PanelFicha extends JPanel {
+public class PanelFicha extends PanelOscuro {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private JLabel lblRetrato, lblNombre, lblNacionalidad, lblEdad, lblEstatura, lblPeso;
 	private JProgressBar barPotencia, barVelocidad, barFisico;
 	private JTextArea txtDescripcion;
 
 	public PanelFicha() {
-		
-		setBackground(new Color(40, 40, 60));
-		setLayout(null);
+
+		setBorde(Estilo.AMARILLO);
 
 		lblRetrato = new JLabel("");
 		lblRetrato.setBounds(20, 20, 130, 130);
 		add(lblRetrato);
 
-		lblNombre = new JLabel("NOMBRE");
-		lblNombre.setForeground(new Color(255, 200, 0));
-		lblNombre.setFont(new Font("Arial", Font.BOLD, 22));
-		lblNombre.setBounds(165, 20, 210, 30);
+		lblNombre = new TextoJuego("NOMBRE");
+		lblNombre.setForeground(Estilo.AMARILLO);
+		lblNombre.setFont(Estilo.titulo(30));
+		lblNombre.setBounds(161, 14, 210, 42);
 		add(lblNombre);
 
 		lblNacionalidad = new JLabel("Nacionalidad:");
 		lblNacionalidad.setForeground(Color.WHITE);
-		lblNacionalidad.setFont(new Font("Arial", Font.PLAIN, 15));
+		lblNacionalidad.setFont(Estilo.texto(15));
 		lblNacionalidad.setBounds(165, 60, 210, 22);
 		add(lblNacionalidad);
 
 		lblEdad = new JLabel("Edad:");
 		lblEdad.setForeground(Color.WHITE);
-		lblEdad.setFont(new Font("Arial", Font.PLAIN, 15));
+		lblEdad.setFont(Estilo.texto(15));
 		lblEdad.setBounds(165, 85, 210, 22);
 		add(lblEdad);
 
 		lblEstatura = new JLabel("Estatura:");
 		lblEstatura.setForeground(Color.WHITE);
-		lblEstatura.setFont(new Font("Arial", Font.PLAIN, 15));
+		lblEstatura.setFont(Estilo.texto(15));
 		lblEstatura.setBounds(165, 110, 210, 22);
 		add(lblEstatura);
 
 		lblPeso = new JLabel("Peso:");
 		lblPeso.setForeground(Color.WHITE);
-		lblPeso.setFont(new Font("Arial", Font.PLAIN, 15));
+		lblPeso.setFont(Estilo.texto(15));
 		lblPeso.setBounds(165, 135, 210, 22);
 		add(lblPeso);
 
-		JLabel lblPotencia = new JLabel("Potencia");
-		lblPotencia.setForeground(Color.WHITE);
-		lblPotencia.setFont(new Font("Arial", Font.PLAIN, 15));
-		lblPotencia.setBounds(20, 170, 210, 22);
+		JLabel lblPotencia = new JLabel("POTENCIA");
+		lblPotencia.setForeground(Estilo.AMARILLO);
+		lblPotencia.setFont(Estilo.titulo(16));
+		lblPotencia.setBounds(20, 168, 210, 24);
 		add(lblPotencia);
 
-		barPotencia = new JProgressBar();
+		barPotencia = new BarraJuego();
 		barPotencia.setMaximum(40);
-		barPotencia.setStringPainted(true);
-		barPotencia.setForeground(new Color(255, 200, 0));
-		barPotencia.setFont(new Font("Arial", Font.BOLD, 15));
-		barPotencia.setBounds(20, 195, 340, 24);
+		barPotencia.setForeground(Estilo.ROJO);
+		barPotencia.setBounds(20, 193, 340, 22);
 		add(barPotencia);
 
-		JLabel lblVelocidad = new JLabel("Velocidad");
-		lblVelocidad.setForeground(Color.WHITE);
-		lblVelocidad.setFont(new Font("Arial", Font.PLAIN, 15));
-		lblVelocidad.setBounds(20, 225, 210, 22);
+		JLabel lblVelocidad = new JLabel("VELOCIDAD");
+		lblVelocidad.setForeground(Estilo.AMARILLO);
+		lblVelocidad.setFont(Estilo.titulo(16));
+		lblVelocidad.setBounds(20, 223, 210, 24);
 		add(lblVelocidad);
 
-		barVelocidad = new JProgressBar();
+		barVelocidad = new BarraJuego();
 		barVelocidad.setMaximum(40);
-		barVelocidad.setStringPainted(true);
-		barVelocidad.setForeground(new Color(255, 200, 0));
-		barVelocidad.setFont(new Font("Arial", Font.BOLD, 15));
-		barVelocidad.setBounds(20, 250, 340, 24);
+		barVelocidad.setForeground(Estilo.AZUL);
+		barVelocidad.setBounds(20, 248, 340, 22);
 		add(barVelocidad);
 
-		JLabel lblFisico = new JLabel("Físico");
-		lblFisico.setForeground(Color.WHITE);
-		lblFisico.setFont(new Font("Arial", Font.PLAIN, 15));
-		lblFisico.setBounds(20, 280, 210, 22);
+		JLabel lblFisico = new JLabel("FÍSICO");
+		lblFisico.setForeground(Estilo.AMARILLO);
+		lblFisico.setFont(Estilo.titulo(16));
+		lblFisico.setBounds(20, 278, 210, 24);
 		add(lblFisico);
 
-		barFisico = new JProgressBar();
+		barFisico = new BarraJuego();
 		barFisico.setMaximum(40);
-		barFisico.setStringPainted(true);
-		barFisico.setForeground(new Color(255, 200, 0));
-		barFisico.setFont(new Font("Arial", Font.BOLD, 15));
-		barFisico.setBounds(20, 305, 340, 24);
+		barFisico.setForeground(Estilo.VERDE);
+		barFisico.setBounds(20, 303, 340, 22);
 		add(barFisico);
 
 		JScrollPane scrollDescripcion = new JScrollPane();
-		scrollDescripcion.setBounds(20, 345, 340, 110);
+		scrollDescripcion.setOpaque(false);
+		scrollDescripcion.getViewport().setOpaque(false);
+		scrollDescripcion.setBorder(null);
+		scrollDescripcion.setBounds(20, 340, 340, 115);
 		add(scrollDescripcion);
 
 		txtDescripcion = new JTextArea();
 		txtDescripcion.setEditable(false);
+		txtDescripcion.setOpaque(false);
+		txtDescripcion.setForeground(Color.WHITE);
 		txtDescripcion.setLineWrap(true);
 		txtDescripcion.setWrapStyleWord(true);
-		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
+		txtDescripcion.setFont(Estilo.texto(15));
 		scrollDescripcion.setViewportView(txtDescripcion);
 	}
 
@@ -131,3 +127,4 @@ public class PanelFicha extends JPanel {
 		txtDescripcion.setCaretPosition(0);
 	}
 }
+

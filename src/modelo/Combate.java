@@ -20,10 +20,12 @@ public class Combate {
 	private int ultimoDanioCpu = 0;
 
 	private Accion ultimaAccionCpu;
+	private Dificultad dificultad;
 
-	public Combate(Luchador jugador, Luchador cpu) {
+	public Combate(Luchador jugador, Luchador cpu, Dificultad dificultad) {
 		this.jugador = jugador.copia();
 		this.cpu = cpu.copia();
+		this.dificultad = dificultad;
 	}
 
 	private int valorAleatorio(int atributo) {
@@ -36,6 +38,9 @@ public class Combate {
 
 		if (accion == Accion.ATACAR) {
 			int ataque = valorAleatorio(luchador.getPotencia());
+			if (ataque > luchador.getCansancio() && perdonarCansancio(luchador, esJugador)) {
+				ataque = luchador.getCansancio();
+			}
 			if (ataque > luchador.getCansancio()) {
 				mensaje.append(nombre + " intenta atacar pero está agotado. ¡Falla!\n");
 				if (esJugador) {
@@ -51,6 +56,10 @@ public class Combate {
 		if (accion == Accion.DEFENDER) {
 			int defensa = valorAleatorio(luchador.getVelocidad());
 			int coste = (defensa + 1) / 2;
+			if (coste > luchador.getCansancio() && perdonarCansancio(luchador, esJugador)) {
+				coste = luchador.getCansancio();
+				defensa = coste * 2;
+			}
 			if (coste > luchador.getCansancio()) {
 				mensaje.append(nombre + " intenta defenderse pero está agotado. ¡Falla!\n");
 				if (esJugador) {
@@ -67,6 +76,10 @@ public class Combate {
 		luchador.recuperarCansancio(recupera);
 		mensaje.append(nombre + " descansa y recupera " + recupera + " de energía.\n");
 		return 0;
+	}
+
+	private boolean perdonarCansancio(Luchador luchador, boolean esJugador) {
+		return esJugador && dificultad == Dificultad.FACIL && luchador.getCansancio() > 0;
 	}
 
 	private int calcularDanio(Accion accionAtacante, int ataque, Accion accionDefensor, int defensa) {
@@ -94,6 +107,11 @@ public class Combate {
 
 		int danioACpu = calcularDanio(accionJugador, valorJugador, accionCpu, valorCpu);
 		int danioAJugador = calcularDanio(accionCpu, valorCpu, accionJugador, valorJugador);
+		if (dificultad == Dificultad.FACIL) {
+			danioAJugador = danioAJugador * 3 / 4;
+		} else if (dificultad == Dificultad.NORMAL) {
+			danioAJugador = danioAJugador * 9 / 10;
+		}
 
 		if (accionCpu == Accion.ATACAR && valorCpu > 0 && accionJugador == Accion.DEFENDER) {
 			danioBloqueado += Math.min(valorCpu, valorJugador);
@@ -122,6 +140,9 @@ public class Combate {
 	}
 
 	private Accion elegirAccionCpu() {
+		if (dificultad == Dificultad.FACIL || (dificultad == Dificultad.NORMAL && random.nextBoolean())) {
+			return Accion.values()[random.nextInt(3)];
+		}
 		int probabilidad = random.nextInt(100);
 
 		if (cpu.getCansancio() < cpu.getPotencia()) {
@@ -180,4 +201,5 @@ public class Combate {
 		return ultimaAccionCpu;
 	}
 }
+
 
