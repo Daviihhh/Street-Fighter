@@ -34,7 +34,7 @@ public class VentanaPrincipal extends JFrame {
 
 	public VentanaPrincipal() {
 		
-		setTitle("Street Fighter - Simulador");
+		setTitle("Street Fighter - Simulador v1.0.0");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
 		setBounds(100, 100, 1016, 659);
