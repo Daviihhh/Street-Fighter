@@ -14,18 +14,13 @@ import modelo.Luchador;
 public class PanelFicha extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JLabel lblRetrato;
-	private JLabel lblNombre;
-	private JLabel lblNacionalidad;
-	private JLabel lblEdad;
-	private JLabel lblEstatura;
-	private JLabel lblPeso;
-	private JProgressBar barPotencia;
-	private JProgressBar barVelocidad;
-	private JProgressBar barFisico;
+	
+	private JLabel lblRetrato, lblNombre, lblNacionalidad, lblEdad, lblEstatura, lblPeso;
+	private JProgressBar barPotencia, barVelocidad, barFisico;
 	private JTextArea txtDescripcion;
 
 	public PanelFicha() {
+		
 		setBackground(new Color(40, 40, 60));
 		setLayout(null);
 

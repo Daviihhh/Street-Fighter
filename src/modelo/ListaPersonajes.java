@@ -8,7 +8,7 @@ public class ListaPersonajes {
 
 	public static final String NOMBRE_JEFE = "M.BISON";
 
-	public static List<Luchador> crearTodos() {
+	public static List<Luchador> cargarPersonajes() {
 		List<Luchador> lista = new ArrayList<>();
 
 		lista.add(new Luchador("RYU", "JAPÓN", 26, 1.75, 85, 30, 29, 31,

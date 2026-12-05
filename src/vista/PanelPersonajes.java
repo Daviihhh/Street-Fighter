@@ -21,20 +21,12 @@ public class PanelPersonajes extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	// Lista de la izquierda
+	
 	private DefaultListModel<Luchador> modeloLista;
 	private JList<Luchador> listaPersonajes;
 
-	// Ficha de la derecha: un campo por cada variable de Luchador
 	private JLabel lblRetrato;
-	private JTextField txtNombre;
-	private JTextField txtNacionalidad;
-	private JTextField txtEdad;
-	private JTextField txtEstatura;
-	private JTextField txtPeso;
-	private JTextField txtPotencia;
-	private JTextField txtVelocidad;
-	private JTextField txtFisico;
+	private JTextField txtNombre, txtNacionalidad, txtEdad, txtEstatura, txtPeso, txtPotencia, txtVelocidad, txtFisico;
 	private JTextArea txtDescripcion;
 
 	private JButton btnVolver;
@@ -121,7 +113,8 @@ public class PanelPersonajes extends JPanel {
 		return campo;
 	}
 
-	// Rellena la lista con los personajes
+
+	//rellenar ArrayList personajes
 	public void mostrarLista(List<Luchador> personajes) {
 		modeloLista.clear();
 		for (Luchador luchador : personajes) {
@@ -129,7 +122,7 @@ public class PanelPersonajes extends JPanel {
 		}
 	}
 
-	// Rellena la ficha con los datos del luchador seleccionado
+	//rellenarFicha
 	public void mostrarFicha(Luchador luchador) {
 		lblRetrato.setIcon(Imagenes.retrato(luchador, 180, 180));
 		txtNombre.setText(luchador.getNombre());
