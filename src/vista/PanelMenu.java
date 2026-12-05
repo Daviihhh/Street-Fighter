@@ -75,6 +75,11 @@ public class PanelMenu extends JPanel {//panel sencillo principal.
 		lblPie.setFont(new Font("Arial", Font.BOLD, 15));
 		lblPie.setBounds(0, 540, 1000, 25);
 		add(lblPie);
+		
+		JLabel lblFondoMenu = new JLabel("");
+		lblFondoMenu.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/fondoInicio.gif");
+		add(lblFondoMenu);
 	}
 
 	public JButton getBtnHistoria() {

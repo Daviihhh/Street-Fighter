@@ -95,6 +95,10 @@ public class PanelPersonajes extends JPanel {
 		btnVolver.setFocusPainted(false);
 		btnVolver.setBounds(40, 560, 240, 45);
 		add(btnVolver);
+		JLabel lblFondoMenu = new JLabel("");
+		lblFondoMenu.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/PersonajesFondo.jpg");
+		add(lblFondoMenu);
 	}
 
 	// Crea una etiqueta y su caja de texto (solo lectura) en la posición x, y
