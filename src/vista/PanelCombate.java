@@ -37,6 +37,7 @@ public class PanelCombate extends JPanel {
 	private JTextArea txtResumen;
 	private JButton btnNuevoCombate;
 	private JButton btnMenu;
+	private JLabel lblFondo;
 
 	public PanelCombate() {
 		setBackground(new Color(25, 25, 40));
@@ -192,6 +193,10 @@ public class PanelCombate extends JPanel {
 		btnAbandonar.setFocusPainted(false);
 		btnAbandonar.setBounds(40, 560, 240, 45);
 		add(btnAbandonar);
+
+		lblFondo = new JLabel("");
+		lblFondo.setBounds(0, 0, 1000, 620);
+		add(lblFondo);
 	}
 
 	public void prepararCombate(Luchador jugador, Luchador cpu, String titulo, boolean esJefe) {
@@ -199,9 +204,12 @@ public class PanelCombate extends JPanel {
 		if (esJefe) {
 			lblTitulo.setForeground(new Color(255, 60, 60));
 			setBackground(new Color(70, 15, 20)); // fondo rojo oscuro para el jefe final
+			Imagenes.ponerImagen(lblFondo, "/imagenes/fondoBossFinal.jpg");
 		} else {
 			lblTitulo.setForeground(new Color(255, 200, 0));
 			setBackground(new Color(25, 25, 40));
+			int numero = (int) (Math.random() * 6) + 1;
+			Imagenes.ponerImagen(lblFondo, "/imagenes/fondo" + numero + ".jpg");
 		}
 		lblNombreJugador.setText(jugador.getNombre() + " (TÚ)");
 		lblNombreJugador.setForeground(Color.WHITE);

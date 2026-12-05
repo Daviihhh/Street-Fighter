@@ -45,6 +45,8 @@ public class PanelSeleccion extends JPanel {
 		lblAviso.setFont(new Font("Arial", Font.PLAIN, 15));
 		lblAviso.setBounds(30, 45, 560, 22);
 		add(lblAviso);
+		
+		
 
 		btnRyu = new JButton("RYU");
 		btnRyu.setVerticalTextPosition(SwingConstants.BOTTOM);
@@ -217,6 +219,11 @@ public class PanelSeleccion extends JPanel {
 		btnConfirmar.setFocusPainted(false);
 		btnConfirmar.setBounds(780, 560, 200, 45);
 		add(btnConfirmar);
+		
+		JLabel lblFondoMenu = new JLabel("");
+		lblFondoMenu.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/fondoSeleccion1.jpg");
+		add(lblFondoMenu);
 	}
 
 	//Rellenar fotos de personajes

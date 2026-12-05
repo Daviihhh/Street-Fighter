@@ -134,6 +134,10 @@ public class PanelRivales extends JPanel {
 		btnEmpezar.setFocusPainted(false);
 		btnEmpezar.setBounds(780, 560, 200, 45);
 		add(btnEmpezar);
+		JLabel lblFondoMenu = new JLabel("");
+		lblFondoMenu.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondoMenu, "/imagenes/fondoRivales.gif");
+		add(lblFondoMenu);
 	}
 
 	
@@ -151,7 +155,6 @@ public class PanelRivales extends JPanel {
 		lblJefe.setText("COMBATE 6 - JEFE FINAL: " + jefe.getNombre());
 	}
 
-	/** Los 5 labels de los rivales, en orden. Útil para ponerles imágenes. */
 	public JLabel[] getLabelsRivales() {
 		JLabel[] etiquetas = { lblRival1, lblRival2, lblRival3, lblRival4, lblRival5 };
 		return etiquetas;
