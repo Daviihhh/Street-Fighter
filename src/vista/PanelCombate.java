@@ -236,11 +236,13 @@ public class PanelCombate extends JPanel {
 			lblTitulo.setForeground(new Color(255, 60, 60));
 			setBackground(new Color(70, 15, 20)); // fondo rojo oscuro para el jefe final
 			Imagenes.ponerImagen(lblFondo, "/imagenes/fondoBossFinal.jpg");
+			Sonido.reproducir("/sonido/jefeFinalBison.wav");
 		} else {
 			lblTitulo.setForeground(new Color(255, 200, 0));
 			setBackground(new Color(25, 25, 40));
 			int numero = (int) (Math.random() * 6) + 1;
 			Imagenes.ponerImagen(lblFondo, "/imagenes/fondo" + numero + ".jpg");
+			Sonido.reproducir("/sonido/combate.wav");
 		}
 		lblNombreJugador.setText(jugador.getNombre() + " (TÚ)");
 		lblNombreJugador.setForeground(Color.WHITE);
