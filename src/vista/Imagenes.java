@@ -32,6 +32,18 @@ public class Imagenes {
 		return new ImageIcon(dibujarProvisional(luchador, ancho, alto));
 	}
 
+	public static ImageIcon animacion(Luchador luchador, String pose, int ancho, int alto) {
+		URL ruta = Imagenes.class.getResource("/img/" + luchador.getNombreImagen() + "_" + pose + ".gif");
+		if (ruta == null) {
+			return null;
+		}
+		ImageIcon gif = new ImageIcon(ruta);
+		double escala = Math.min(1.25, Math.min((double) ancho / gif.getIconWidth(), (double) alto / gif.getIconHeight()));
+		int nuevoAncho = (int) (gif.getIconWidth() * escala);
+		int nuevoAlto = (int) (gif.getIconHeight() * escala);
+		return new ImageIcon(gif.getImage().getScaledInstance(nuevoAncho, nuevoAlto, Image.SCALE_DEFAULT));
+	}
+
 	public static ImageIcon retratoKO(Luchador luchador, int ancho, int alto) {
 		BufferedImage imagen = new BufferedImage(ancho, alto, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g = imagen.createGraphics();
@@ -78,3 +90,4 @@ public class Imagenes {
 		g.drawString(texto, x, y);
 	}
 }
+
