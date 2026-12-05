@@ -1,7 +1,6 @@
 package vista;
 
 import java.awt.Color;
-import java.awt.Font;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -19,50 +18,52 @@ import modelo.Luchador;
 public class PanelFinalModoHistoria extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JLabel lblTitulo, lblSubtitulo, lblRetrato, lblNombre, lblDesbloqueado;
+	private JLabel lblSubtitulo, lblRetrato, lblDesbloqueado;
+	private TextoJuego lblTitulo, lblNombre;
 	private JTextArea txtHistoria;
-	private JButton btnMenu, btnOtraVez;
+	private BotonJuego btnMenu, btnOtraVez;
 
 	public PanelFinalModoHistoria() {
 		
-		setBackground(new Color(25, 25, 40));
+		setBackground(Estilo.FONDO);
 		setLayout(null);
 
-		lblTitulo = new JLabel("¡CAMPEÓN DEL TORNEO!");
+		lblTitulo = new TextoJuego("¡CAMPEÓN DEL TORNEO!");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTitulo.setForeground(new Color(255, 200, 0));
-		lblTitulo.setFont(new Font("Arial", Font.BOLD, 36));
-		lblTitulo.setBounds(0, 20, 1000, 50);
+		lblTitulo.setForeground(Estilo.AMARILLO);
+		lblTitulo.setFont(Estilo.titulo(56));
+		lblTitulo.setBounds(0, 8, 1000, 76);
 		add(lblTitulo);
 
 		lblRetrato = new JLabel("");
-		lblRetrato.setBounds(60, 100, 220, 220);
+		lblRetrato.setBounds(60, 105, 220, 220);
 		add(lblRetrato);
 
-		lblNombre = new JLabel("NOMBRE");
+		lblNombre = new TextoJuego("NOMBRE");
 		lblNombre.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNombre.setForeground(Color.WHITE);
-		lblNombre.setFont(new Font("Arial", Font.BOLD, 26));
-		lblNombre.setBounds(40, 330, 260, 35);
+		lblNombre.setFont(Estilo.titulo(34));
+		lblNombre.setBounds(40, 326, 260, 46);
 		add(lblNombre);
 
 		lblDesbloqueado = new JLabel("");
 		lblDesbloqueado.setHorizontalAlignment(SwingConstants.CENTER);
-		lblDesbloqueado.setForeground(new Color(40, 190, 70));
-		lblDesbloqueado.setFont(new Font("Arial", Font.BOLD, 16));
+		lblDesbloqueado.setForeground(Estilo.VIDA);
+		lblDesbloqueado.setFont(Estilo.titulo(20));
 		lblDesbloqueado.setBounds(40, 375, 260, 60);
 		add(lblDesbloqueado);
 
 		lblSubtitulo = new JLabel("FINAL DE LA HISTORIA");
-		lblSubtitulo.setForeground(new Color(255, 200, 0));
-		lblSubtitulo.setFont(new Font("Arial", Font.BOLD, 18));
-		lblSubtitulo.setBounds(330, 100, 600, 25);
+		lblSubtitulo.setForeground(Estilo.AMARILLO);
+		lblSubtitulo.setFont(Estilo.titulo(24));
+		lblSubtitulo.setBounds(350, 104, 580, 32);
 		add(lblSubtitulo);
 
 		JScrollPane scrollHistoria = new JScrollPane();
-		scrollHistoria.setBounds(330, 130, 610, 300);
-		scrollHistoria.getViewport().setBackground(new Color(40, 40, 60));
-		scrollHistoria.setBorder(javax.swing.BorderFactory.createLineBorder(new Color(255, 200, 0), 2));
+		scrollHistoria.setBounds(340, 140, 600, 285);
+		scrollHistoria.setOpaque(false);
+		scrollHistoria.getViewport().setOpaque(false);
+		scrollHistoria.setBorder(null);
 		add(scrollHistoria);
 
 		txtHistoria = new JTextArea();
@@ -70,28 +71,35 @@ public class PanelFinalModoHistoria extends JPanel {
 		txtHistoria.setLineWrap(true);
 		txtHistoria.setWrapStyleWord(true);
 		txtHistoria.setForeground(Color.WHITE);
-		txtHistoria.setBackground(new Color(40, 40, 60));
-		txtHistoria.setFont(new Font("Arial", Font.PLAIN, 20));
-		txtHistoria.setMargin(new java.awt.Insets(15, 15, 15, 15));
+		txtHistoria.setOpaque(false);
+		txtHistoria.setFont(Estilo.texto(19));
+		txtHistoria.setMargin(new java.awt.Insets(5, 10, 5, 10));
 		scrollHistoria.setViewportView(txtHistoria);
 
-		btnMenu = new JButton("<< MENÚ");
+		PanelOscuro panelHistoria = new PanelOscuro();
+		panelHistoria.setBorde(Estilo.AMARILLO);
+		panelHistoria.setBounds(325, 95, 630, 345);
+		add(panelHistoria);
+
+		PanelOscuro panelGanador = new PanelOscuro();
+		panelGanador.setBounds(40, 95, 260, 345);
+		add(panelGanador);
+
+		btnMenu = new BotonJuego("<< MENÚ");
 		btnMenu.setToolTipText("Salir del modo historia y volver al menú (Esc)");
-		btnMenu.setForeground(Color.WHITE);
-		btnMenu.setBackground(new Color(200, 40, 40));
-		btnMenu.setFont(new Font("Arial", Font.BOLD, 18));
-		btnMenu.setFocusPainted(false);
-		btnMenu.setBounds(30, 560, 200, 45);
+		btnMenu.setColor(Estilo.GRIS);
+		btnMenu.setBounds(30, 560, 200, 48);
 		add(btnMenu);
 
-		btnOtraVez = new JButton("JUGAR OTRA VEZ >>");
+		btnOtraVez = new BotonJuego("JUGAR OTRA VEZ >>");
 		btnOtraVez.setToolTipText("Volver a elegir luchador conservando los desbloqueados (Intro)");
-		btnOtraVez.setForeground(Color.WHITE);
-		btnOtraVez.setBackground(new Color(200, 40, 40));
-		btnOtraVez.setFont(new Font("Arial", Font.BOLD, 18));
-		btnOtraVez.setFocusPainted(false);
-		btnOtraVez.setBounds(730, 560, 250, 45);
+		btnOtraVez.setBounds(730, 560, 250, 48);
 		add(btnOtraVez);
+
+		JLabel lblFondo = new JLabel("");
+		lblFondo.setBounds(0, 0, 1000, 620);
+		Imagenes.ponerImagen(lblFondo, "/imagenes/fondoBossFinal.jpg");
+		add(lblFondo);
 	}
 
 	//---Rellena la pantalla con el ganador y el personaje desbloqueado.--
@@ -117,3 +125,4 @@ public class PanelFinalModoHistoria extends JPanel {
 		return btnOtraVez;
 	}
 }
+

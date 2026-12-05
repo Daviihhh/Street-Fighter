@@ -38,7 +38,7 @@ public class Imagenes {
 			return null;
 		}
 		ImageIcon gif = new ImageIcon(ruta);
-		double escala = Math.min(1.25, Math.min((double) ancho / gif.getIconWidth(), (double) alto / gif.getIconHeight()));
+		double escala = Math.min(1.75,Math.min((double) ancho / gif.getIconWidth(), (double) alto / gif.getIconHeight()));
 		int nuevoAncho = (int) (gif.getIconWidth() * escala);
 		int nuevoAlto = (int) (gif.getIconHeight() * escala);
 		return new ImageIcon(gif.getImage().getScaledInstance(nuevoAncho, nuevoAlto, Image.SCALE_DEFAULT));
