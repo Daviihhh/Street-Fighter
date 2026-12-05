@@ -375,6 +375,7 @@ public class Controlador {
 		String resultado = combate.jugarTurno(accion);
 		panel.anadirRegistro(resultado);
 		panel.mostrarAccionCpu(combate.getCpu(), combate.getUltimaAccionCpu());
+		panel.animarTurno(accion, combate.getUltimaAccionCpu());
 		panel.actualizar(combate.getJugador(), combate.getCpu());
 
 		if (combate.haTerminado()) {
@@ -410,3 +411,4 @@ public class Controlador {
 	}
 
 }
+
